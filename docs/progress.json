@@ -104,11 +104,23 @@
       "status": "PASS",
       "mode": "offline fixture/replay browser",
       "result": "25 domain controls, 6 browser checks including generated false-match rejection, typecheck, lint, build; evidence/check.log"
+    },
+    {
+      "command": "Sequential minimal generation on five new promotional free Gemini models",
+      "status": "FAIL",
+      "mode": "live capped",
+      "result": "All five returned HTTP 500 internal_server_error. Exact identifiers and safe responses: evidence/openui-promo-probes.json. One call per model; stopped without streaming."
+    },
+    {
+      "command": "OpenUI Console usage (user verified)",
+      "status": "REPORTED_BY_OWNER",
+      "mode": "account UI",
+      "result": "85/3000 monthly API calls used, 7% daily free model usage, 0% monthly free model usage; allowance not exhausted."
     }
   ],
   "blockers": [
-    "OpenUI free Gemini aliases currently return provider HTTP 500/SSE internal_server_error; live generated review and actions unavailable"
+    "All five newly requested promotional free Gemini models return HTTP 500 internal_server_error on minimal generation; OpenUI provider must resolve before live streaming and action acceptance."
   ],
-  "last_safe_revision": "eb0b870",
-  "next_action": "Obtain usable live free OpenUI generation, verify two compositions/actions, then enforce a public endpoint budget gate and deploy an authorized protected preview."
+  "last_safe_revision": "8911bd2",
+  "next_action": "Pause. After provider/account correction, test one authorized free model with a capped live generation, then verify synthetic Accord streaming and actions."
 }

@@ -1,0 +1,27 @@
+[
+  {
+    "model": "google/gemini-3.5-flash-free",
+    "status": 500,
+    "error": "{\"error\":{\"message\":\"Internal server error\",\"type\":\"internal_server_error\",\"param\":null}}"
+  },
+  {
+    "model": "google/gemini-3.1-flash-lite-free",
+    "status": 500,
+    "error": "{\"error\":{\"message\":\"Internal server error\",\"type\":\"internal_server_error\",\"param\":null}}"
+  },
+  {
+    "model": "google/gemini-4-neon-free",
+    "status": 500,
+    "error": "{\"error\":{\"message\":\"Internal server error\",\"type\":\"internal_server_error\",\"param\":null}}"
+  },
+  {
+    "model": "google/gemini-4-hydrogen-free",
+    "status": 500,
+    "error": "{\"error\":{\"message\":\"Internal server error\",\"type\":\"internal_server_error\",\"param\":null}}"
+  },
+  {
+    "model": "google/gemini-4-carbon-free",
+    "status": 500,
+    "error": "{\"error\":{\"message\":\"Internal server error\",\"type\":\"internal_server_error\",\"param\":null}}"
+  }
+]
