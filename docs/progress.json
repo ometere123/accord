@@ -68,11 +68,17 @@
       "status": "PASS",
       "mode": "offline fixture/browser",
       "result": "16 domain controls, 2 Playwright browser checks including 390px viewport, typecheck, lint, production build; evidence/check.log"
+    },
+    {
+      "command": "scripts/check.sh after OpenUI schema constraint",
+      "status": "PASS",
+      "mode": "offline fixture/browser",
+      "result": "16 domain controls, 2 browser checks, typecheck, lint, build; evidence/check.log"
     }
   ],
   "blockers": [
     "OpenUI free Gemini aliases currently return provider HTTP 500/SSE internal_server_error; live generated review and actions unavailable"
   ],
-  "last_safe_revision": "7ca460e",
+  "last_safe_revision": "90aea62",
   "next_action": "When the free Gemini provider recovers, run one capped live OpenUI probe; configure the successful model, verify two distinct generated layouts and actions, then rerun scripts/check.sh."
 }

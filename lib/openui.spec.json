@@ -2,7 +2,7 @@
   "root": "Stack",
   "components": {
     "Stack": {
-      "signature": "Stack(items: any[])",
+      "signature": "Stack(items: (ReviewSummary | EvidencePair | PriceBreakdown | TermsComparison | ClarificationPanel | DisputeComposer | MatchSummary)[])",
       "description": "A vertical review workspace. Arrange sections for the case."
     },
     "ReviewSummary": {
@@ -80,7 +80,31 @@
         "properties": {
           "items": {
             "type": "array",
-            "items": {}
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ReviewSummary"
+                },
+                {
+                  "$ref": "#/$defs/EvidencePair"
+                },
+                {
+                  "$ref": "#/$defs/PriceBreakdown"
+                },
+                {
+                  "$ref": "#/$defs/TermsComparison"
+                },
+                {
+                  "$ref": "#/$defs/ClarificationPanel"
+                },
+                {
+                  "$ref": "#/$defs/DisputeComposer"
+                },
+                {
+                  "$ref": "#/$defs/MatchSummary"
+                }
+              ]
+            }
           }
         },
         "required": [
