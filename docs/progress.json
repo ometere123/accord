@@ -1,5 +1,5 @@
 {
-  "goal": "Accord core review and export",
+  "goal": "Accord core review and protected Vercel preview",
   "status": "PARTIAL",
   "milestones": {
     "preflight": "DONE",
@@ -8,7 +8,10 @@
     "recovery": "DONE",
     "monid_optional": "LIVE_VERIFIED_IN_APP",
     "verification": "LOCAL_GATE_PASS",
-    "submission": "PREPARED_NOT_PUBLISHED"
+    "submission": "PREPARED_NOT_PUBLISHED",
+    "spending_controls": "IMPLEMENTED_AND_LIVE_REDIS_VALIDATED",
+    "vercel_project": "CREATED_SSO_PROTECTED",
+    "preview_deployment": "STAGING_BUILD_READY_PENDING_FINAL_DEPLOYMENT_CHECK"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -176,13 +179,38 @@
       "status": "PASS",
       "mode": "local documentation",
       "result": "docs/submission-draft.md contains evidence-based submission copy and owner completion items"
+    },
+    {
+      "command": "scripts/check.sh after durable Redis guard implementation",
+      "status": "PASS",
+      "mode": "offline mocked provider",
+      "result": "25 domain tests, 8 Playwright browser tests, typecheck, lint, production build; no Gemini or Monid calls"
+    },
+    {
+      "command": "Temporary live Upstash integration validation",
+      "status": "PASS",
+      "mode": "live Redis only; synthetic keys",
+      "result": "8 concurrent identical reservations yielded one allowance and seven duplicate rejections; cached replay returned; different payload hit shared rate cap. evidence/guard-validation.json. No provider calls or Monid spend."
+    },
+    {
+      "command": "Vercel project and preview configuration",
+      "status": "PASS",
+      "mode": "connected Vercel account",
+      "result": "Created accord-preview with Vercel Authentication protection on all deployments; encrypted provider and Redis keys restricted to Preview; live generation and Monid remain disabled; no production target or alias promotion."
+    },
+    {
+      "command": "Vercel staging deployment build",
+      "status": "BUILDING",
+      "mode": "connected Vercel account",
+      "result": "Staging target was explicitly requested. One earlier deployment submitted without a target defaulted to production and was canceled before completion. Active staging build ID dpl_8eqaJawZDskGG7aUKUV3R2WfZ3jc. No browser verification claim yet."
     }
   ],
   "blockers": [
-    "No Accord Vercel project or deployed runtime credentials are configured; public activation also requires a protected preview and durable cross-instance spending gate. Independent human or holdout evaluation and owner-controlled publication remain outstanding."
+    "Connected browser runtime is unavailable in this session; protected URL content has been fetched with the authenticated Vercel fetch tool. Need final browser/UI verification if accessible.",
+    "Preview Gemini and Monid routes intentionally remain disabled until the user authorizes their activation and the deployed guard has passed review. Independent user study, recorded demo and submission remain outstanding."
   ],
-  "last_safe_revision": "ddf6e48",
-  "next_action": "Owner approval and configuration are needed for a protected Vercel preview; complete independent evaluation and record a demo before submission.",
+  "last_safe_revision": "e18b02d",
+  "next_action": "Confirm staging deployment READY and protected URL; complete deployed browser review or report browser runtime limitation; prepare final screenshots and concise demo notes.",
   "resource_usage": {
     "gemini_inference_requests": 13,
     "gemini_limit": 20,
@@ -194,6 +222,8 @@
     },
     "gemini_requests_without_retained_token_logs": 4,
     "monid_spent_usd": 0.004,
-    "monid_limit_usd": 0.05
+    "monid_limit_usd": 0.05,
+    "post_checkpoint_live_provider_requests": 0,
+    "redis_only_validation": true
   }
 }

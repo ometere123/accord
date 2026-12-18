@@ -1,0 +1,14 @@
+{
+  "method": "Live Upstash Redis REST integration check using an ephemeral synthetic namespace; credentials omitted",
+  "result": "PASS",
+  "observed": {
+    "simultaneous_same_payload_reservations": 8,
+    "allowed_reservations": 1,
+    "duplicate_in_progress_rejections": 7,
+    "successful_response_replay": "cached response returned",
+    "different_payload_after_rate_limit": "rejected"
+  },
+  "provider_requests": 0,
+  "monid_spend_usd": 0,
+  "note": "Redis credentials were present and used without printing or recording their values. Validation keys expire automatically."
+}
