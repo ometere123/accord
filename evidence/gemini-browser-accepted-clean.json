@@ -1,0 +1,20 @@
+{
+  "acceptedDelta": 200000,
+  "acceptedDraft": true,
+  "correctedClean": true,
+  "oldDraftInvalidated": true,
+  "responses": [
+    {
+      "status": 200,
+      "model": "gemini-3.5-flash-lite",
+      "cache": "miss",
+      "composition": "root = Stack([summary, priceItem, termsItem, composer])\n\nsummary = ReviewSummary(\"rev-01\", 1)\npriceItem = PriceBreakdown(\"discount\", @ToAssistant(\"select:discount\"))\ntermsItem = TermsComparison(\"warranty\", @ToAssistant(\"select:warranty\"))\ncomposer = DisputeComposer(\"rev-01\", @ToAssistant(\"draft\"))"
+    },
+    {
+      "status": 200,
+      "model": "gemini-3.5-flash-lite",
+      "cache": "miss",
+      "composition": "root = Stack([summary])\nsummary = MatchSummary(\"rev-002\")"
+    }
+  ]
+}

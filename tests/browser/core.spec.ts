@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('synthetic controls and revision invalidation',async({page})=>{
+ await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider mocked unavailable"}'}));
  await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();
  await page.getByRole('button',{name:'Review this revision'}).click();
  await expect(page.getByText('NGN 380,000').first()).toBeVisible();
@@ -18,7 +19,7 @@ test('synthetic controls and revision invalidation',async({page})=>{
  await expect(page.getByText('Ready for review · no difference')).toBeVisible();
 });
 
-test('mobile workspace has no horizontal overflow',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();await page.getByRole('button',{name:'Review this revision'}).click();await expect(page.getByText('NGN 380,000').first()).toBeVisible();const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));expect(dims.scroll).toBeLessThanOrEqual(dims.viewport)});
+test('mobile workspace has no horizontal overflow',async({page})=>{await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider mocked unavailable"}'}));await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();await page.getByRole('button',{name:'Review this revision'}).click();await expect(page.getByText('NGN 380,000').first()).toBeVisible();const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));expect(dims.scroll).toBeLessThanOrEqual(dims.viewport)});
 
 test('late generated response cannot restore an older revision',async({page})=>{
  let requests=0;
@@ -35,6 +36,7 @@ test('late generated response cannot restore an older revision',async({page})=>{
  await expect(page.getByText('Verified review summary')).toBeVisible();
  await page.waitForTimeout(700);
  await expect(page.getByText('old-review')).toHaveCount(0);
+ await expect(page.getByText('Verified review summary')).toBeVisible();
 });
 
 test('rendered OpenUI action resolves a current supported issue',async({page})=>{
@@ -66,4 +68,12 @@ test('generated false match cannot override unresolved review',async({page})=>{
  await expect(page.getByText('Review required · no confirmed total claim')).toBeVisible();
  await expect(page.getByText('Ready for review · verified clean match')).toHaveCount(0);
  await expect(page.getByText('bogus')).toHaveCount(0);
+});
+
+test('Monid invoice replacement feeds the comparison',async({page})=>{
+ await page.route('**/api/monid/sample',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({mode:'mock',markdown:'Issuer: Cedar Office Supply (fictional)\nPurchase: PO-024 | Currency: NGN\n[I1] 100 model C-1 office chairs at NGN 40,000 = NGN 4,000,000\n[I2] Discount NGN 0\n[I3] Delivery NGN 180,000\n[I4] Tax NGN 0\n[I5] TOTAL DUE NGN 4,180,000\n[I6] Warranty 3 months',runId:'synthetic-mock',costUsd:0,ocrRan:false,cache:'mock'})}));
+ await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider mocked unavailable"}'}));
+ await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();await page.getByRole('button',{name:'Extract sample PDF via Monid'}).click();
+ await expect(page.getByText(/Monid simulated extraction · run synthetic-mock/)).toBeVisible();
+ await page.getByRole('button',{name:'Review this revision'}).click();await expect(page.getByText('NGN 380,000').first()).toBeVisible();
 });

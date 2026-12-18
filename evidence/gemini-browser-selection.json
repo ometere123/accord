@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "model": "gemini-3.5-flash-lite",
+  "cache": "miss",
+  "bodyLength": 385,
+  "generatedSelection": true,
+  "generatedDraft": true,
+  "differenceVisible": true
+}

@@ -1,0 +1,86 @@
+{
+  "provider": "context.dev",
+  "endpoint": "/parse",
+  "method": "POST",
+  "price": {
+    "type": "PER_UNIT",
+    "amount": {
+      "value": 0.002,
+      "currency": "USD"
+    },
+    "per": 1,
+    "unit": "credit",
+    "notes": [
+      "Billed per Context.dev credit actually consumed ($0.002 per credit, reported by the vendor on every response); failed and blocked requests consume none. On x402 the quoted estimate is the price.",
+      "1 credit per call ($0.002) plus 1 credit per page recovered by OCR; ocr: true holds 51 credits ($0.102), or 1 + the pages of pdf.start..end, and ocr_ran in the output tells you whether OCR ran."
+    ]
+  },
+  "input": {
+    "body": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "file_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Public https:// URL of the file to parse (up to 25MB \u2014 e.g. a presigned S3 link or a Monid file-system byte link). Monid fetches it server-side and relays the bytes to Context.dev."
+        },
+        "extension": {
+          "description": "File-type hint (e.g. 'pdf', 'docx', 'xlsx') for when the URL or its Content-Type does not reveal the format.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "ocr": {
+          "description": "When true, detect and OCR images embedded in PDF pages (scanned documents). Off by default. Billed 1 credit plus 1 per page OCR recovers; holds 51 credits (see ocr_ran in the output).",
+          "type": "boolean"
+        },
+        "includeLinks": {
+          "type": "boolean",
+          "description": "Preserve hyperlinks in the Markdown output. Default true."
+        },
+        "includeImages": {
+          "type": "boolean",
+          "description": "Include image references in the Markdown output. Default false."
+        },
+        "shortenBase64Images": {
+          "type": "boolean",
+          "description": "Truncate inline base64 image payloads to keep the output small. Default true."
+        },
+        "useMainContentOnly": {
+          "description": "Best-effort, HTML-like files only: ask Context.dev to keep the main content and drop headers, footers, sidebars, and navigation. It is a heuristic, so some of that chrome can stay in the output. Default false.",
+          "type": "boolean"
+        },
+        "includeNumberedPages": {
+          "type": "boolean",
+          "description": "Start each PDF page in the Markdown with a `<!-- page N -->` line (N = the original 1-based page number). Default false. Such responses are never served from Context.dev's cache."
+        },
+        "pdf": {
+          "description": "Parse only a page range of a PDF. With ocr: true, OCR runs (and bills) only inside the range, and the hold is 1 credit plus 1 per page of start..end.",
+          "type": "object",
+          "properties": {
+            "start": {
+              "description": "First PDF page to parse (1-based). Default 1.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "end": {
+              "description": "Last PDF page to parse (1-based, inclusive). Default: the last page.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "file_url"
+      ],
+      "additionalProperties": false
+    },
+    "bodyType": "json"
+  },
+  "summary": "Turn a file into LLM-ready GitHub Flavored Markdown: point file_url at any public https link (up to 25MB) and get back the parsed document as a downloadable Markdown artifact. Handles 60+ formats \u2014 PDF, DOCX, XLSX, PPTX, RTF, HTML, images, code files, and structured data (JSON, CSV, YAML, XML). Set ocr: true to extract text from images embedded in PDF pages (scanned contracts, faxes) \u2014 billed 1 credit per OCR-recovered page on top of the 1-credit base, and ocr_ran in the output tells you whether it ran. Markdown conversion mirrors the scrape family's switches (links, images, base64 shortening, main-content-only). The complement of the scrape endpoints: parse handles files you already have; scrape handles live web pages."
+}

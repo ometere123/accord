@@ -1,25 +1,24 @@
-# Verification record
+# Accord verification record
 
-The frozen synthetic source texts are in `fixtures/`; the hand-derived oracle is in `tests/oracle.json` and is never passed to the provider. The current domain tests cover 25 authored controls. They do not establish 90% end-to-end task success or independent customer demand.
+The synthetic source texts are in `fixtures/`. `tests/oracle.json` contains the hand-derived outcomes and is never sent to the model. The test gate is `scripts/check.sh` (the same command used in CI). All evidence files contain only synthetic data and safe provider metadata.
 
-| Claim | Evidence | Boundary |
+| Claim | Actual evidence | Limit |
 |---|---|---|
-| Original supported difference NGN 380,000 and separate warranty issue | `tests/domain.test.ts`, browser smoke | Synthetic fixture, parser-specific |
-| Accepted amendment yields NGN 200,000 | Same | Claimed roles, not authenticated |
-| Supplier-only amendment held | Same | Draft blocked for unresolved review |
-| Corrected and amended invoices clean | Same | Fixture controls |
-| Revision invalidates old draft | `tests/browser/core.spec.ts` | Browser tab memory only |
-| OpenUI gateway connected | Live GET `/v1/models` and POST `/v1/chat/completions` | Free Gemini requests returned provider 500; earlier free models returned 429. No live generated UI verified |
-| Monid converter found and priced | Live `/v1/discover`, `/v1/inspect` | No extraction run |
+| Original invoice has NGN 380,000 supported difference: NGN 200,000 discount plus NGN 180,000 delivery, with separate warranty issue | `tests/domain.test.ts`; 15-case browser matrix; live `evidence/gemini-browser-two-monetary.json` | Claimed message roles are user-provided, not authenticated |
+| Accepted delivery amendment leaves NGN 200,000 supported difference; supplier-only amendment holds delivery unresolved | Domain and browser checks; live `evidence/gemini-browser-accepted-clean.json` and `evidence/gemini-browser-unaccepted-final.json` | Single purchase and one item |
+| Corrected and matching amended invoices are clean | Domain checks, browser matrix, live clean control in `evidence/gemini-browser-accepted-clean.json` | No payment authorization |
+| Generated OpenUI controls actually select supported issues, inspect an unresolved item and create a draft | Live Gemini outputs and browser artifacts in `evidence/gemini-browser-two-monetary.json`, `evidence/gemini-browser-unaccepted-final.json` | OpenUI Lang is model-generated; amounts and action IDs are locally validated |
+| Monid extracts the synthetic PDF and its text feeds the comparison | `evidence/monid-run-summary.json`, `evidence/monid-sample-invoice.md`, `evidence/monid-live.png` | PDF remains the source of truth; extraction requires reviewer inspection |
+| Stale results and false generated claims stay out of the current review | `tests/browser/core.spec.ts` | Replay tests, not live provider results |
 
-`script/check.sh` is the local and CI gate (actual path: `scripts/check.sh`). The current build is **PARTIAL** because real OpenUI streaming, a working OpenUI action, and the full acceptance matrix remain unverified. No deployment has been prepared with authorized remote credentials.
+The author-created UI matrix exercises 15 cases, including four clean or legitimate controls. It uses a mocked unavailable UI provider to verify deterministic comparison and evidence states without spending inference calls. It is not a human trial or a measurement of independent customer demand. The live browser path separately covered original, accepted, supplier-only and corrected cases with two distinct model-composed layouts and working actions.
 
-Latest local gate: `scripts/check.sh` passed with 25 domain controls, 6 Playwright checks (including 390px mobile width), typecheck, lint, and production build. See `evidence/check.log`. Duplicate or missing cited IDs now hold the review. Live sponsor acceptance remains blocked.
+## Resource record
 
-The latest free Gemini 3.6 Flash retry still returned HTTP 500. Arithmetic guards now reject negative monetary text, discount percentages above 100, and unsafe line multiplication.
+- Gemini direct model: `gemini-3.5-flash-lite`. The official Google pricing page lists input and output tokens as free on its Free tier. The model endpoint and a minimal request succeeded. No paid billing was enabled by this work. The account's actual billing tier was not independently readable through this API key.
+- Gemini inference requests: **13** total, including one minimal probe and four unintended routine browser-test requests before those tests were changed to mocks. No SDK retries were enabled. Nine requests have captured token usage totaling **14,518 tokens** (13,811 prompt tokens and 707 completion tokens across those nine calls); four earlier browser requests lack retained token usage because the development log was truncated. Do not treat 14,518 as total account usage.
+- Monid: `context.dev /parse` with OCR off was inspected live before use. Two completed runs reported **$0.002 each**, **$0.004 total**, below the $0.05 cap. No additional paid credits were purchased.
 
-The two new browser checks simulate OpenUI responses in the test runner: one verifies a late response cannot replace the current revision, and one verifies an OpenUI action reaches the supported-issue selection. These are replay checks, not evidence of live provider success. Original and amended buyer acceptances must now cite the same purchase in their acceptance line.
+## Remaining acceptance and delivery limits
 
-A different custom desk purchase with new source IDs now passes both domain and browser checks. Its buyer confirmation and supplier proposal must support the same item, price, discount, delivery, and warranty. The parser still supports only one item and a narrow English text pattern.
-
-A replay browser test now feeds a false generated clean-match and unknown issue ID into an unresolved review. The trusted renderer hides both. This remains simulated provider output.
+The local gate and sponsor paths have passed on authored synthetic cases. The baseline comparison with human operators, independent holdout cases and mutation controls have not yet been completed. A protected Vercel preview, one-minute video, social post and final hackathon submission are not done. Do not claim production security or adoption from these tests.

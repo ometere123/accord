@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "model": "gemini-3.5-flash-lite",
+  "cache": "miss",
+  "generatedSummary": true,
+  "generatedPriceAction": "inspect evidence",
+  "generatedComposerAction": "created draft",
+  "differenceVisible": true
+}

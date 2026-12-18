@@ -1,0 +1,13 @@
+{
+  "runId": "01MA5KJEZYWW5GXJY1HXPPD0ND",
+  "status": "COMPLETED",
+  "providerHttpStatus": 200,
+  "provider": "context.dev",
+  "endpoint": "/parse",
+  "requestId": "1d925f0a-0043-431e-8ca2-d785d5e7a06c",
+  "ocrRan": false,
+  "reportedCostUsd": 0.002,
+  "markdownSha256": "90d120c8e1a1a7f427d0a810f834269e019964d4d01438810bef057c3b3a5c24",
+  "markdownBytes": 494,
+  "sourcePdfSha256": "7a062c99fcfe215a62a12c817bea0303608399711dc130ba33ddb5e39c4622ae"
+}

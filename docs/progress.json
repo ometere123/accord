@@ -1,14 +1,14 @@
 {
   "goal": "Accord core review and export",
-  "status": "PARTIAL",
+  "status": "IN_PROGRESS",
   "milestones": {
     "preflight": "DONE",
     "core": "DONE",
-    "openui": "BLOCKED",
+    "openui": "LIVE_VERIFIED_DIRECT_GEMINI",
     "recovery": "DONE",
-    "monid_optional": "INSPECTED_NOT_RUN",
-    "verification": "PARTIAL",
-    "submission": "PREPARED_LOCAL"
+    "monid_optional": "LIVE_VERIFIED_IN_APP",
+    "verification": "FINAL_GATE_PENDING",
+    "submission": "PREPARED_NOT_PUBLISHED"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -116,11 +116,60 @@
       "status": "REPORTED_BY_OWNER",
       "mode": "account UI",
       "result": "85/3000 monthly API calls used, 7% daily free model usage, 0% monthly free model usage; allowance not exhausted."
+    },
+    {
+      "command": "Direct Gemini adapter typecheck and lint",
+      "status": "PASS",
+      "mode": "offline",
+      "result": "Standalone OpenUI system prompt, Google OpenAI-compatible endpoint, disabled SDK retries, in-process successful-generation cache, production live gate; no Gemini inference sent"
+    },
+    {
+      "command": "Monid context.dev /parse direct and in-app runs",
+      "status": "PASS",
+      "mode": "live",
+      "result": "Two successful OCR-off synthetic PDF extractions, $0.002 each ($0.004 total), IDs and hashes in evidence/monid-run-summary.json and browser screenshot evidence/monid-live.png"
+    },
+    {
+      "command": "Direct Gemini model metadata and minimal generation",
+      "status": "PASS",
+      "mode": "live",
+      "result": "gemini-3.5-flash-lite model metadata 200; minimal reply READY; 6 tokens"
+    },
+    {
+      "command": "Live Accord direct Gemini OpenUI browser reviews",
+      "status": "PASS",
+      "mode": "live",
+      "result": "Original monetary selection and draft, supplier-only clarification hold, accepted amendment and clean corrected invoice; evidence/gemini-browser-two-monetary.json and other evidence/gemini-browser-*.json"
+    },
+    {
+      "command": "Monid live context.dev /parse",
+      "status": "PASS",
+      "mode": "live",
+      "result": "Two OCR-off synthetic PDF runs at $0.002 each; in-app run fed NGN 380,000 comparison; evidence/monid-run-summary.json and evidence/monid-live.png"
+    },
+    {
+      "command": "15 authored UI control cases",
+      "status": "PASS",
+      "mode": "offline mocked provider",
+      "result": "Four clean controls plus supported and held cases; tests/browser/matrix.spec.ts"
     }
   ],
   "blockers": [
-    "All five newly requested promotional free Gemini models return HTTP 500 internal_server_error on minimal generation; OpenUI provider must resolve before live streaming and action acceptance."
+    "Protected public preview requires owner-managed Vercel secrets and a durable cross-instance spending gate; independent holdout and mutation controls remain unevaluated."
   ],
   "last_safe_revision": "8911bd2",
-  "next_action": "Pause. After provider/account correction, test one authorized free model with a capped live generation, then verify synthetic Accord streaming and actions."
+  "next_action": "Run one final scripts/check.sh, commit source and evidence, then hand off protected Vercel preview and submission tasks without claiming deployment.",
+  "resource_usage": {
+    "gemini_inference_requests": 13,
+    "gemini_limit": 20,
+    "gemini_known_token_usage": {
+      "prompt_tokens": 13811,
+      "completion_tokens": 707,
+      "total_tokens": 14518,
+      "requests_with_token_logs": 9
+    },
+    "gemini_requests_without_retained_token_logs": 4,
+    "monid_spent_usd": 0.004,
+    "monid_limit_usd": 0.05
+  }
 }

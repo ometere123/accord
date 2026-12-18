@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "model": "gemini-3.5-flash-lite",
+  "cache": "miss",
+  "action": "clicked clarification",
+  "bodyLength": 434,
+  "hasClarification": true,
+  "hasPriceBreakdown": false,
+  "statusVisible": true
+}

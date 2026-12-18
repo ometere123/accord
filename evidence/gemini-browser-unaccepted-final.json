@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "model": "gemini-3.5-flash-lite",
+  "cache": "miss",
+  "bodyLength": 361,
+  "hasClarification": true,
+  "generatedClarificationOpenedEvidence": true,
+  "unresolvedStatusVisible": true,
+  "draftDisabled": true
+}

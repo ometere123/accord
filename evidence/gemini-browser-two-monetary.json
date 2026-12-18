@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "cache": "miss",
+  "model": "gemini-3.5-flash-lite",
+  "generatedDiscount": true,
+  "generatedDelivery": true,
+  "generatedSelections": 2,
+  "draftDelta": 380000,
+  "body": "root = Stack([summary, priceDiscount, priceDelivery, termsWarranty, dispute])\nsummary = ReviewSummary(\"rev-1\", 4)\npriceDiscount = PriceBreakdown(\"discount\", @ToAssistant(\"select:discount\"))\npriceDelivery = PriceBreakdown(\"delivery\", @ToAssistant(\"select:delivery\"))\ntermsWarranty = TermsComparison(\"warranty\", @ToAssistant(\"select:warranty\"))\ndispute = DisputeComposer(\"rev-1\", @ToAssistant(\"draft\"))"
+}

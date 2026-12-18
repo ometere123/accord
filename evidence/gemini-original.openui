@@ -1,0 +1,6 @@
+root = Stack([summary, discountItem, deliveryItem, warrantyItem, composer])
+summary = ReviewSummary("rev-01", 1)
+discountItem = PriceBreakdown("discount", @ToAssistant("inspect:discount"))
+deliveryItem = PriceBreakdown("delivery", @ToAssistant("inspect:delivery"))
+warrantyItem = TermsComparison("warranty", @ToAssistant("inspect:warranty"))
+composer = DisputeComposer("rev-01", @ToAssistant("draft"))

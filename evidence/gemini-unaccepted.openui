@@ -1,0 +1,6 @@
+root = Stack([summary, discountEvidence, deliveryClarification, warrantyEvidence, composer])
+summary = ReviewSummary("rev-01", 1)
+discountEvidence = EvidencePair("discount", @ToAssistant("inspect:discount"))
+deliveryClarification = ClarificationPanel("delivery", @ToAssistant("inspect:delivery"))
+warrantyEvidence = EvidencePair("warranty", @ToAssistant("inspect:warranty"))
+composer = DisputeComposer("rev-01", @ToAssistant("draft"))
