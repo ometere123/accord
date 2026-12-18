@@ -170,13 +170,19 @@
       "status": "PASS",
       "mode": "read-only",
       "result": "No matching Accord project in connected Vercel account; no deployment created"
+    },
+    {
+      "command": "Prepare submission draft",
+      "status": "PASS",
+      "mode": "local documentation",
+      "result": "docs/submission-draft.md contains evidence-based submission copy and owner completion items"
     }
   ],
   "blockers": [
     "No Accord Vercel project or deployed runtime credentials are configured; public activation also requires a protected preview and durable cross-instance spending gate. Independent human or holdout evaluation and owner-controlled publication remain outstanding."
   ],
-  "last_safe_revision": "603a634",
-  "next_action": "Prepare or approve a protected Vercel Accord project with server-only Gemini and Monid variables and durable cost controls; then verify preview and record demo for submission.",
+  "last_safe_revision": "ddf6e48",
+  "next_action": "Owner approval and configuration are needed for a protected Vercel preview; complete independent evaluation and record a demo before submission.",
   "resource_usage": {
     "gemini_inference_requests": 13,
     "gemini_limit": 20,
