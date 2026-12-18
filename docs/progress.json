@@ -216,6 +216,12 @@
       "status": "PASS",
       "mode": "read-only metadata; values withheld",
       "result": "Preview targets contain sensitive Gemini, Gateway, Monid, Upstash URL/token variables and plain flags. Generation and Monid remain false; remaining Gemini cap 7, per-minute cap 8."
+    },
+    {
+      "command": "Connected browser runtime reconnect",
+      "status": "BLOCKED",
+      "mode": "cloud browser",
+      "result": "CUA initialization failed twice, including a clean kernel reconnect, with \"gaas-browser node_repl sandbox cannot be disabled\". No screenshot or interactive browser check was attempted. Authenticated Vercel HTML and unauthenticated SSO redirect were independently fetched."
     }
   ],
   "blockers": [
@@ -223,7 +229,7 @@
     "Live Gemini and Monid routes intentionally remain disabled in the preview. Enable only after owner review; cumulative usage remains 13/20 requests and $0.004/$0.05 Monid.",
     "Independent purchasing-operator/holdout study, recorded demo, social post and final hackathon submission remain outstanding by scope."
   ],
-  "last_safe_revision": "b94611a6f8cb499b375220a68a1a9921161743a3",
+  "last_safe_revision": "92e38fbe8ab653e8f843aed22d0cf398c8bc37c0",
   "next_action": "Owner reviews the protected staging URL and decides whether to authorize preview live routes or request a visual browser pass in an available session.",
   "resource_usage": {
     "gemini_inference_requests": 13,
