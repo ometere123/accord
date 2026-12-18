@@ -19,3 +19,30 @@ test('synthetic controls and revision invalidation',async({page})=>{
 });
 
 test('mobile workspace has no horizontal overflow',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();await page.getByRole('button',{name:'Review this revision'}).click();await expect(page.getByText('NGN 380,000').first()).toBeVisible();const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));expect(dims.scroll).toBeLessThanOrEqual(dims.viewport)});
+
+test('late generated response cannot restore an older revision',async({page})=>{
+ let requests=0;
+ await page.route('**/api/review',async route=>{
+  requests++;
+  if(requests===1){await new Promise(resolve=>setTimeout(resolve,500));await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([MatchSummary("old-review")])'}).catch(()=>{});return}
+  await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([MatchSummary("current-review")])'});
+ });
+ await page.goto('/');
+ await page.getByRole('button',{name:'Load original sample'}).click();
+ await page.getByRole('button',{name:'Review this revision'}).click();
+ await page.getByRole('button',{name:'Accepted amendment',exact:true}).click();
+ await page.getByRole('button',{name:'Review this revision'}).click();
+ await expect(page.getByText('current-review')).toBeVisible();
+ await page.waitForTimeout(700);
+ await expect(page.getByText('old-review')).toHaveCount(0);
+});
+
+test('rendered OpenUI action resolves a current supported issue',async({page})=>{
+ await page.route('**/api/review',route=>route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([PriceBreakdown("discount", @ToAssistant("select:discount"))])'}));
+ await page.goto('/');
+ await page.getByRole('button',{name:'Load original sample'}).click();
+ await page.getByRole('button',{name:'Review this revision'}).click();
+ await page.getByRole('button',{name:'Select discount for correction'}).click();
+ await expect(page.getByText('1 selected supported issues.')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Create draft'})).toBeEnabled();
+});

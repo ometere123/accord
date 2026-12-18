@@ -22,10 +22,11 @@ export function review(input:Inputs, revision=1):Review {
  const baseUnit=capture(q,/at\s+NGN\s*([\d,]+)\s+each/i);
  const invQty=capture(i,/(\d+)\s+(?:model\s+\S+\s+)?(?:office\s+)?chairs/i);
  const invUnit=capture(i,/at\s+NGN\s*([\d,]+)/i);
- const accept=/\bBuyer:\s*(?:Confirmed|I accept|We accept)\b/i.test(m);
- const agreedDiscount=capture(m,/Buyer:[^\n]*?(\d+)%\s+discount/i)??capture(m,/Buyer:[^\n]*?(\d+)%\s+bulk discount/i);
- const agreedFree=/Buyer:[^\n]*?free delivery/i.test(m);
- const agreedWarranty=capture(m,/Buyer:[^\n]*?(\d+)[- ]month warranty/i);
+ const confirmation=[...m.matchAll(/Buyer:[^\n]*(?:Confirmed|I accept|We accept)[^\n]*/gi)].map(x=>x[0]).find(x=>purchase&&x.toUpperCase().includes(purchase))??'';
+ const accept=Boolean(confirmation);
+ const agreedDiscount=capture(confirmation,/(\d+)%\s+discount/i)??capture(confirmation,/(\d+)%\s+bulk discount/i);
+ const agreedFree=/free delivery/i.test(confirmation);
+ const agreedWarranty=capture(confirmation,/(\d+)[- ]month warranty/i);
  const invDiscount=capture(i,/(?:\d+%\s+bulk\s+)?discount\s+NGN\s*([\d,]+)/i);
  const invDelivery=capture(i,/Delivery\s+NGN\s*([\d,]+)/i);
  const invTotal=capture(i,/TOTAL DUE\s+NGN\s*([\d,]+)/i);
@@ -38,7 +39,8 @@ export function review(input:Inputs, revision=1):Review {
  if(baseQty!==invQty||baseUnit!==invUnit)errors.push('Quantity or unit price differs; manual review required.');
  if(valid(invQty)&&valid(invUnit)&&valid(invDiscount)&&valid(invDelivery)&&valid(invTax)&&valid(invTotal)&&invQty!*invUnit!-invDiscount!+invDelivery!+invTax! !==invTotal)errors.push('Invoice arithmetic does not reconcile.');
  if(errors.length)return {purchase:purchase??null,supplier:supplier??null,revision,status:'REVIEW_REQUIRED',currency:'NGN',agreed:null,invoiced:valid(invTotal)?invTotal:null,supportedDelta:null,issues:[],sourceLines,errors};
- const acceptedAmend=/\bBuyer:\s*I accept\s+NGN\s*([\d,]+)\s+freight/i.exec(a);
+ const amendmentAcceptance=[...a.matchAll(/Buyer:[^\n]*I accept[^\n]*/gi)].map(x=>x[0]).find(x=>purchase&&x.toUpperCase().includes(purchase))??'';
+ const acceptedAmend=/\bBuyer:\s*I accept\s+NGN\s*([\d,]+)\s+freight/i.exec(amendmentAcceptance);
  const proposedAmend=/\bSupplier:[^\n]*(?:freight|fee)/i.test(a);
  const amendedDelivery=acceptedAmend?money(acceptedAmend[1]):0;
  const unresolved=proposedAmend&&!acceptedAmend;

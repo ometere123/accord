@@ -86,11 +86,17 @@
       "status": "PASS",
       "mode": "offline fixture/browser",
       "result": "19 domain controls, 2 browser checks, typecheck, lint, production build; evidence/check.log"
+    },
+    {
+      "command": "scripts/check.sh after subject binding and browser race checks",
+      "status": "PASS",
+      "mode": "offline fixture/replay browser",
+      "result": "21 domain controls, 4 Playwright checks including stale late response and simulated OpenUI action, typecheck, lint, build; evidence/check.log"
     }
   ],
   "blockers": [
     "OpenUI free Gemini aliases currently return provider HTTP 500/SSE internal_server_error; live generated review and actions unavailable"
   ],
-  "last_safe_revision": "d5ddd85",
-  "next_action": "Wait for free Gemini gateway recovery or account-side provider correction; then verify two live streamed compositions and actions, set the working free model, and rerun scripts/check.sh."
+  "last_safe_revision": "ae86030",
+  "next_action": "Restore working free Gemini gateway service, verify two distinct live compositions and actions, then evaluate full matrix and prepare authorized preview."
 }

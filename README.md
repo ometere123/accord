@@ -11,7 +11,7 @@ Accord is a synthetic, pre-payment invoice review prototype. It checks one purch
 
 `THESYS_API_KEY` is required for the live panel. Never place it in a public environment variable. Custom text is held only in the browser tab and is sent to OpenUI on review. Reload clears it. Documents are user-supplied; role labels are not authenticated.
 
-Run `scripts/check.sh` for typecheck, lint, 19 domain controls, 2 browser checks, and production build. Live provider probes are separate from this offline gate.
+Run `scripts/check.sh` for typecheck, lint, 21 domain controls, 4 browser checks, and production build. Live provider probes are separate from this offline gate.
 
 ## Architecture and limits
 
