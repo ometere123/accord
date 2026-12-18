@@ -6,4 +6,4 @@
 38–50s: Load the accepted delivery amendment; review the NGN 200,000 result and invalidated old draft.
 50–60s: Show the supplier-only hold, then a clean corrected invoice. State that this is pre-payment review assistance.
 
-Current limitation: the gateway account needs credits or BYOK even for listed free models, so do not record this as a live sponsor demo yet.
+Current limitation: the tested free Gemini models currently fail at the provider (500), so do not record this as a live sponsor demo yet.

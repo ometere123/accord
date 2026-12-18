@@ -44,11 +44,29 @@
       "status": "PASS",
       "mode": "live read-only",
       "result": "Public HTTPS file URL <=25 MB; $0.002 base; OCR additional and $0.102 hold; no run"
+    },
+    {
+      "command": "GET https://api.thesys.dev/v1/models",
+      "status": "PASS",
+      "mode": "live read-only",
+      "result": "Found google/gemini-3.6-flash-free and google/gemini-3.1-pro-free in gateway catalogue"
+    },
+    {
+      "command": "POST /v1/chat/completions on Gemini 3.6 Flash free then 3.1 Pro free",
+      "status": "FAIL",
+      "mode": "live capped",
+      "result": "Both returned HTTP 500 internal_server_error for minimal nonstream requests; both streamed requests returned SSE provider failed to serve request. No usable generation."
+    },
+    {
+      "command": "OpenUI Console Limits and Plans & Billing",
+      "status": "UNVERIFIED",
+      "mode": "read-only",
+      "result": "Public docs confirm Free plan 3,000 API calls/month; account-specific values inaccessible through key/catalogue and connected browser failed to initialize."
     }
   ],
   "blockers": [
-    "OpenUI gateway requires credits or BYOK despite free model listing; live generated review and actions unavailable"
+    "OpenUI free Gemini aliases currently return provider HTTP 500/SSE internal_server_error; live generated review and actions unavailable"
   ],
   "last_safe_revision": "750a5d9",
-  "next_action": "Configure OpenUI gateway credits or BYOK for free model access, then run two live streamed browser reviews and actions; rerun scripts/check.sh."
+  "next_action": "Retry one capped live OpenUI review with google/gemini-3.6-flash-free after provider recovers, then configure working model, verify two compositions/actions, and run scripts/check.sh."
 }
