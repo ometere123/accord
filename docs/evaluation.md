@@ -1,6 +1,6 @@
 # Verification record
 
-The frozen synthetic source texts are in `fixtures/`; the hand-derived oracle is in `tests/oracle.json` and is never passed to the provider. The current domain tests cover 12 authored controls. They do not establish 90% end-to-end task success or independent customer demand.
+The frozen synthetic source texts are in `fixtures/`; the hand-derived oracle is in `tests/oracle.json` and is never passed to the provider. The current domain tests cover 16 authored controls. They do not establish 90% end-to-end task success or independent customer demand.
 
 | Claim | Evidence | Boundary |
 |---|---|---|
@@ -13,3 +13,5 @@ The frozen synthetic source texts are in `fixtures/`; the hand-derived oracle is
 | Monid converter found and priced | Live `/v1/discover`, `/v1/inspect` | No extraction run |
 
 `script/check.sh` is the local and CI gate (actual path: `scripts/check.sh`). The current build is **PARTIAL** because real OpenUI streaming, a working OpenUI action, and the full acceptance matrix remain unverified. No deployment has been prepared with authorized remote credentials.
+
+Latest local gate: `scripts/check.sh` passed with 16 domain controls, 2 Playwright checks (including 390px mobile width), typecheck, lint, and production build. See `evidence/check.log`. Duplicate or missing cited IDs now hold the review. Live sponsor acceptance remains blocked.

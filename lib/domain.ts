@@ -8,6 +8,8 @@ const normalize=(s:string)=>s.toLowerCase().replace(/\s+/g,' ');
 const valid=(n:number|null)=>n!==null&&Number.isSafeInteger(n)&&n>=0&&n<1e11;
 export function review(input:Inputs, revision=1):Review {
  const sourceLines=lines(input.quote,input.messages,input.invoice,input.amendment); const errors:string[]=[];
+ const lineIds=[...Object.values(input).flatMap(doc=>[...doc.matchAll(/^\[([A-Z]\d+)\]/gm)].map(match=>match[1]))];
+ if(new Set(lineIds).size!==lineIds.length)errors.push('Duplicate source line IDs require review.');
  const q=input.quote, m=input.messages, i=input.invoice, a=input.amendment;
  const purchase=q.match(/PO-\d+/i)?.[0]?.toUpperCase();
  if(!purchase||!m.toUpperCase().includes(purchase)||!i.toUpperCase().includes(purchase)||a&&!a.toUpperCase().includes(purchase))errors.push('Purchase reference missing or mismatched.');
@@ -45,6 +47,7 @@ export function review(input:Inputs, revision=1):Review {
  if(discount!==invDiscount)push('discount','Discount',discount-invDiscount!,String(discount),String(invDiscount),['M2','M3',i.includes('[A2]')?'A2':i.includes('[C2]')?'C2':'I2']);
  if(amendedDelivery!==invDelivery)push('delivery','Delivery',invDelivery!-amendedDelivery,String(amendedDelivery),String(invDelivery),acceptedAmend?['M5','M6',i.includes('[A3]')?'A3':i.includes('[C3]')?'C3':'I3']:['M2','M3',i.includes('[A3]')?'A3':i.includes('[C3]')?'C3':'I3'],unresolved?'unresolved':'supported');
  if(agreedWarranty!==invWarranty)push('warranty','Warranty',null,`${agreedWarranty} months`,`${invWarranty} months`,['M2','M3',i.includes('[A6]')?'A6':i.includes('[C6]')?'C6':'I6']);
+ if(issues.some(issue=>issue.refs.some(id=>!sourceLines[id])))errors.push('Cited source line missing; review required.');
  const monetary=issues.filter(x=>x.status==='supported'&&x.delta!==null).reduce((s,x)=>s+x.delta!,0);
  if(!unresolved&&monetary!==invoiced-agreed)errors.push('Breakdown does not reconcile; review required.');
  return {purchase:purchase??null,supplier:supplier??null,revision,status:unresolved||errors.length?'REVIEW_REQUIRED':'CHECKED',currency:'NGN',agreed,invoiced,supportedDelta:unresolved?null:errors.length?null:invoiced-agreed,issues,sourceLines,errors};
@@ -53,6 +56,7 @@ export function draft(r:Review,selected:string[]){
  if(r.status!=='CHECKED'||!r.purchase||!r.supplier)throw Error('Review is unresolved.');
  const ids=new Set(selected); const issues=r.issues.filter(x=>ids.has(x.id)&&x.status==='supported');
  if(issues.length!==ids.size||!issues.length)throw Error('Select supported current issues.');
+ if(issues.some(issue=>issue.refs.some(id=>!r.sourceLines[id])))throw Error('Cited source line missing.');
  const total=issues.reduce((n,x)=>n+(x.delta??0),0);
  return {text:`Subject: Request to correct invoice for ${r.purchase}\n\nHello ${r.supplier},\n\nPlease review these differences against our confirmed terms:\n${issues.map(x=>`- ${x.key}: agreed ${x.agreed}; invoice ${x.invoiced}. Evidence: ${x.refs.join(', ')}.`).join('\n')}\n\nSelected monetary difference: NGN ${total.toLocaleString('en-US')}. Please send a corrected invoice or explain any difference.\n`,receipt:{revision:r.revision,purchase:r.purchase,supplier:r.supplier,currency:r.currency,selected:issues,selectedDelta:total,status:r.status}};
 }

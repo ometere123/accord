@@ -17,3 +17,5 @@ test('synthetic controls and revision invalidation',async({page})=>{
  await page.getByRole('button',{name:'Review this revision'}).click();
  await expect(page.getByText('Ready for review · no difference')).toBeVisible();
 });
+
+test('mobile workspace has no horizontal overflow',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();await page.getByRole('button',{name:'Review this revision'}).click();await expect(page.getByText('NGN 380,000').first()).toBeVisible();const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));expect(dims.scroll).toBeLessThanOrEqual(dims.viewport)});
