@@ -109,6 +109,6 @@
   "blockers": [
     "OpenUI free Gemini aliases currently return provider HTTP 500/SSE internal_server_error; live generated review and actions unavailable"
   ],
-  "last_safe_revision": "a329c39",
+  "last_safe_revision": "eb0b870",
   "next_action": "Obtain usable live free OpenUI generation, verify two compositions/actions, then enforce a public endpoint budget gate and deploy an authorized protected preview."
 }
