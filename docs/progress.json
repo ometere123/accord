@@ -201,9 +201,9 @@
     },
     {
       "command": "Vercel staging deployment build",
-      "status": "BUILDING",
+      "status": "PASS",
       "mode": "connected Vercel account",
-      "result": "Staging target was explicitly requested. One earlier deployment submitted without a target defaulted to production and was canceled before completion. Active staging build ID dpl_8eqaJawZDskGG7aUKUV3R2WfZ3jc. No browser verification claim yet."
+      "result": "Current staging deployment dpl_9KY1jVTTWsjZb9yCpe4wneUtvX1M reached READY; target staging. Earlier target-omitted deployment was canceled before completion."
     },
     {
       "command": "Protected staging deployment verification",
@@ -221,7 +221,7 @@
       "command": "Connected browser runtime reconnect",
       "status": "BLOCKED",
       "mode": "cloud browser",
-      "result": "CUA initialization failed twice, including a clean kernel reconnect, with \"gaas-browser node_repl sandbox cannot be disabled\". No screenshot or interactive browser check was attempted. Authenticated Vercel HTML and unauthenticated SSO redirect were independently fetched."
+      "result": "CUA initialization failed repeatedly, including after environment became ready and a clean kernel reset, with \"gaas-browser node_repl sandbox cannot be disabled\". No deployed visual or interactive browser verification claimed. Authenticated Vercel HTML and unauthenticated SSO redirect remain verified."
     }
   ],
   "blockers": [
@@ -229,7 +229,7 @@
     "Live Gemini and Monid routes intentionally remain disabled in the preview. Enable only after owner review; cumulative usage remains 13/20 requests and $0.004/$0.05 Monid.",
     "Independent purchasing-operator/holdout study, recorded demo, social post and final hackathon submission remain outstanding by scope."
   ],
-  "last_safe_revision": "92e38fbe8ab653e8f843aed22d0cf398c8bc37c0",
+  "last_safe_revision": "5c54dd6",
   "next_action": "Owner reviews the protected staging URL and decides whether to authorize preview live routes or request a visual browser pass in an available session.",
   "resource_usage": {
     "gemini_inference_requests": 13,
