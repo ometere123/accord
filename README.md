@@ -11,11 +11,11 @@ Accord is a synthetic, pre-payment invoice review prototype. It checks one purch
 
 `THESYS_API_KEY` is required for the live panel. Never place it in a public environment variable. Custom text is held only in the browser tab and is sent to OpenUI on review. Reload clears it. Documents are user-supplied; role labels are not authenticated.
 
-Run `scripts/check.sh` for typecheck, lint, 21 domain controls, 4 browser checks, and production build. Live provider probes are separate from this offline gate.
+Run `scripts/check.sh` for typecheck, lint, 25 domain controls, 5 browser checks, and production build. Live provider probes are separate from this offline gate.
 
 ## Architecture and limits
 
-`lib/domain.ts` computes exact integer NGN amounts for the supported sample shape. Quote and buyer acceptance establish terms; supplier-only amendments do not. New edits synchronously invalidate the review and draft. The generated OpenUI controls carry issue IDs and actions; the app resolves IDs against the current review before changing selection. The downloaded receipt contains the revision, selected issues, calculated subtotal, and SHA-256 hashes of the source text. Hashes show integrity, not truth. This is a bounded prototype with English text patterns, one purchase, and no tax/FX interpretation. It has no authentication or durable multi-user storage.
+`lib/domain.ts` computes exact integer NGN amounts for supported one-item NGN purchases. Quote and buyer acceptance establish terms; supplier-only amendments do not. New edits synchronously invalidate the review and draft. The generated OpenUI controls carry issue IDs and actions; the app resolves IDs against the current review before changing selection. The downloaded receipt contains the revision, selected issues, calculated subtotal, and SHA-256 hashes of the source text. Hashes show integrity, not truth. This is a bounded prototype with English text patterns, one item per purchase, and no tax/FX interpretation. It has no authentication or durable multi-user storage.
 
 Monid discovery found `context.dev /parse` for public HTTPS files up to 25 MB. Its inspected price is $0.002 base, with extra OCR charges; OCR was not run. No Monid extraction call or credit spend has been made, and the bonus is not claimed.
 
