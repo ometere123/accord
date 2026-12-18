@@ -10,6 +10,9 @@ describe('frozen controls',()=>{
  it('clean controls',()=>{expect(review({...base,invoice:fixture('corrected-invoice.txt')}).supportedDelta).toBe(0);expect(review({...base,amendment:fixture('accepted-amendment.txt'),invoice:fixture('matched-amendment-invoice.txt')}).supportedDelta).toBe(0)});
  it('clean invoice with neutral formatting change',()=>{const i=fixture('corrected-invoice.txt').replace('office chairs','chairs').replace('Delivery NGN 0','Delivery NGN 00');expect(review({...base,invoice:i}).supportedDelta).toBe(0)});
  it('accepted amendment with matching invoice formatting change',()=>{const i=fixture('matched-amendment-invoice.txt').replace('office chairs','chairs').replace('Warranty 12 months','Warranty 12 Months');expect(review({...base,amendment:fixture('accepted-amendment.txt'),invoice:i}).supportedDelta).toBe(0)});
+ it('negative invoice amount is held',()=>expect(review({...base,invoice:base.invoice.replace('Discount NGN 0','Discount NGN -0')}).status).toBe('REVIEW_REQUIRED'));
+ it('discount over 100 percent is held',()=>expect(review({...base,messages:base.messages.replaceAll('5%','105%')}).status).toBe('REVIEW_REQUIRED'));
+ it('overflowing line arithmetic is held',()=>expect(review({...base,quote:base.quote.replace('100 office chairs','10000000000 office chairs').replace('40,000 each','1,000,000 each')}).errors).toContain('Line arithmetic exceeds safe integer range.'));
  it('missing quote is held',()=>expect(review({...base,quote:''}).status).toBe('REVIEW_REQUIRED'));
  it('wrong currency is held',()=>expect(review({...base,invoice:base.invoice.replaceAll('NGN','USD')}).status).toBe('REVIEW_REQUIRED'));
  it('tampered invoice total is held',()=>expect(review({...base,invoice:base.invoice.replace('4,180,000','4,190,000')}).status).toBe('REVIEW_REQUIRED'));

@@ -17,6 +17,7 @@ export function review(input:Inputs, revision=1):Review {
  if(!supplier||!normalize(i).includes(normalize(supplier)))errors.push('Supplier missing or mismatched.');
  const currencies=[q,m,i,a].filter(Boolean).map(t=>[...t.matchAll(/\b(?:NGN|USD|EUR|GBP)\b/g)].map(x=>x[0]));
  if(currencies.flat().some(c=>c!=='NGN'))errors.push('Currency mismatch or unsupported currency.');
+ if(/(?:NGN\s*-|[-]\d+%)/i.test(q+'\n'+m+'\n'+i+'\n'+a))errors.push('Negative amount or percentage requires review.');
  const baseQty=capture(q,/(\d+)\s+(?:model\s+\S+\s+)?(?:office\s+)?chairs/i);
  const baseUnit=capture(q,/at\s+NGN\s*([\d,]+)\s+each/i);
  const invQty=capture(i,/(\d+)\s+(?:model\s+\S+\s+)?(?:office\s+)?chairs/i);
@@ -30,6 +31,8 @@ export function review(input:Inputs, revision=1):Review {
  const invTotal=capture(i,/TOTAL DUE\s+NGN\s*([\d,]+)/i);
  const invTax=capture(i,/Tax\s+NGN\s*([\d,]+)/i);
  const invWarranty=capture(i,/Warranty\s+(\d+)\s+months?/i);
+ if(valid(baseQty)&&valid(baseUnit)&&!Number.isSafeInteger(baseQty!*baseUnit!))errors.push('Line arithmetic exceeds safe integer range.');
+ if(agreedDiscount!==null&&agreedDiscount>100)errors.push('Discount percentage exceeds 100%.');
  if(!accept||!valid(baseQty)||!valid(baseUnit)||!valid(invQty)||!valid(invUnit)||!valid(agreedDiscount)||!agreedFree||!valid(agreedWarranty))errors.push('Accepted terms or comparable line fields are missing.');
  if(!valid(invDiscount)||!valid(invDelivery)||!valid(invTotal)||!valid(invTax)||!valid(invWarranty))errors.push('Invoice values are incomplete or invalid.');
  if(baseQty!==invQty||baseUnit!==invUnit)errors.push('Quantity or unit price differs; manual review required.');

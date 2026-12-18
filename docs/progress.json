@@ -74,11 +74,23 @@
       "status": "PASS",
       "mode": "offline fixture/browser",
       "result": "16 domain controls, 2 browser checks, typecheck, lint, build; evidence/check.log"
+    },
+    {
+      "command": "POST Gemini 3.6 Flash free capped retry",
+      "status": "FAIL",
+      "mode": "live",
+      "result": "HTTP 500 internal_server_error; no output; no model switch"
+    },
+    {
+      "command": "scripts/check.sh after arithmetic guards",
+      "status": "PASS",
+      "mode": "offline fixture/browser",
+      "result": "19 domain controls, 2 browser checks, typecheck, lint, production build; evidence/check.log"
     }
   ],
   "blockers": [
     "OpenUI free Gemini aliases currently return provider HTTP 500/SSE internal_server_error; live generated review and actions unavailable"
   ],
-  "last_safe_revision": "90aea62",
-  "next_action": "When the free Gemini provider recovers, run one capped live OpenUI probe; configure the successful model, verify two distinct generated layouts and actions, then rerun scripts/check.sh."
+  "last_safe_revision": "d5ddd85",
+  "next_action": "Wait for free Gemini gateway recovery or account-side provider correction; then verify two live streamed compositions and actions, set the working free model, and rerun scripts/check.sh."
 }

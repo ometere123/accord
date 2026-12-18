@@ -18,9 +18,9 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
 
 
  Test Files  1 passed (1)
-      Tests  16 passed (16)
-   Start at  22:35:29
-   Duration  211ms (transform 45ms, setup 0ms, import 60ms, tests 26ms, environment 0ms)
+      Tests  19 passed (19)
+   Start at  22:36:33
+   Duration  248ms (transform 55ms, setup 0ms, import 71ms, tests 31ms, environment 0ms)
 
 
 > accord@0.1.0 browser
@@ -29,12 +29,12 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
 
 Running 2 tests using 1 worker
 
-(node:4048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:4470) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✓  1 tests/browser/core.spec.ts:2:1 › synthetic controls and revision invalidation (1.1s)
-  ✓  2 tests/browser/core.spec.ts:21:1 › mobile workspace has no horizontal overflow (605ms)
+  ✓  1 tests/browser/core.spec.ts:2:1 › synthetic controls and revision invalidation (1.3s)
+  ✓  2 tests/browser/core.spec.ts:21:1 › mobile workspace has no horizontal overflow (908ms)
 
-  2 passed (2.6s)
+  2 passed (3.0s)
 
 > accord@0.1.0 build
 > next build
@@ -42,14 +42,14 @@ Running 2 tests using 1 worker
 ▲ Next.js 16.1.3 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 8.0s
+✓ Compiled successfully in 9.6s
   Running TypeScript ...
   Collecting page data using 2 workers ...
   Generating static pages using 2 workers (0/4) ...
   Generating static pages using 2 workers (1/4) 
   Generating static pages using 2 workers (2/4) 
   Generating static pages using 2 workers (3/4) 
-✓ Generating static pages using 2 workers (4/4) in 207.7ms
+✓ Generating static pages using 2 workers (4/4) in 199.7ms
   Finalizing page optimization ...
 
 Route (app)
