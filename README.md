@@ -11,7 +11,7 @@ Accord is a synthetic, pre-payment invoice review prototype. It checks one purch
 
 `THESYS_API_KEY` is required for the live panel. Never place it in a public environment variable. Custom text is held only in the browser tab and is sent to OpenUI on review. Reload clears it. Documents are user-supplied; role labels are not authenticated.
 
-Run `scripts/check.sh` for typecheck, lint, 25 domain controls, 5 browser checks, and production build. Live provider probes are separate from this offline gate.
+Run `scripts/check.sh` for typecheck, lint, 25 domain controls, 6 browser checks, and production build. Live provider probes are separate from this offline gate.
 
 ## Architecture and limits
 
@@ -20,3 +20,5 @@ Run `scripts/check.sh` for typecheck, lint, 25 domain controls, 5 browser checks
 Monid discovery found `context.dev /parse` for public HTTPS files up to 25 MB. Its inspected price is $0.002 base, with extra OCR charges; OCR was not run. No Monid extraction call or credit spend has been made, and the bonus is not claimed.
 
 No remote deployment or recorded judge video has been completed.
+
+Preview readiness and cost controls are documented in `docs/deployment.md`. A local build is not a deployed preview.

@@ -7,31 +7,31 @@
     },
     "ReviewSummary": {
       "signature": "ReviewSummary(reviewId: string, revision: number)",
-      "description": "Show the current review totals and status. Values are looked up by the app; provide no amounts."
+      "description": "Show verified current review totals and status. Provide reviewId and revision only."
     },
     "EvidencePair": {
       "signature": "EvidencePair(differenceId: string, action?: ActionExpression)",
-      "description": "Interactive evidence inspection for one supported difference ID."
+      "description": "Inspect source evidence for one current difference ID."
     },
     "PriceBreakdown": {
       "signature": "PriceBreakdown(differenceId: string, action?: ActionExpression)",
-      "description": "Show an independently calculated monetary issue by ID and allow selection."
+      "description": "Select an independently calculated supported monetary issue by current ID."
     },
     "TermsComparison": {
       "signature": "TermsComparison(differenceId: string, action?: ActionExpression)",
-      "description": "Show a nonmonetary term difference by ID and allow selection."
+      "description": "Select a supported nonmonetary issue by current ID."
     },
     "ClarificationPanel": {
       "signature": "ClarificationPanel(unresolvedId: string, action?: ActionExpression)",
-      "description": "Call attention to an unresolved amendment. No monetary claim."
+      "description": "Inspect an unresolved amendment without making a monetary claim."
     },
     "DisputeComposer": {
       "signature": "DisputeComposer(reviewId: string, action?: ActionExpression)",
-      "description": "Offer the app-validated create draft action."
+      "description": "Offer the app-validated current review create draft action."
     },
     "MatchSummary": {
       "signature": "MatchSummary(reviewId: string)",
-      "description": "A clean match needs no correction. Display ready for review."
+      "description": "Show ready for review only when the verified current review is a clean match."
     }
   },
   "schema": {
@@ -128,7 +128,7 @@
           "revision"
         ],
         "additionalProperties": false,
-        "description": "Show the current review totals and status. Values are looked up by the app; provide no amounts."
+        "description": "Show verified current review totals and status. Provide reviewId and revision only."
       },
       "EvidencePair": {
         "type": "object",
@@ -144,7 +144,7 @@
           "differenceId"
         ],
         "additionalProperties": false,
-        "description": "Interactive evidence inspection for one supported difference ID."
+        "description": "Inspect source evidence for one current difference ID."
       },
       "ActionExpression": {
         "anyOf": [
@@ -216,7 +216,7 @@
           "differenceId"
         ],
         "additionalProperties": false,
-        "description": "Show an independently calculated monetary issue by ID and allow selection."
+        "description": "Select an independently calculated supported monetary issue by current ID."
       },
       "TermsComparison": {
         "type": "object",
@@ -232,7 +232,7 @@
           "differenceId"
         ],
         "additionalProperties": false,
-        "description": "Show a nonmonetary term difference by ID and allow selection."
+        "description": "Select a supported nonmonetary issue by current ID."
       },
       "ClarificationPanel": {
         "type": "object",
@@ -248,7 +248,7 @@
           "unresolvedId"
         ],
         "additionalProperties": false,
-        "description": "Call attention to an unresolved amendment. No monetary claim."
+        "description": "Inspect an unresolved amendment without making a monetary claim."
       },
       "DisputeComposer": {
         "type": "object",
@@ -264,7 +264,7 @@
           "reviewId"
         ],
         "additionalProperties": false,
-        "description": "Offer the app-validated create draft action."
+        "description": "Offer the app-validated current review create draft action."
       },
       "MatchSummary": {
         "type": "object",
@@ -277,7 +277,7 @@
           "reviewId"
         ],
         "additionalProperties": false,
-        "description": "A clean match needs no correction. Display ready for review."
+        "description": "Show ready for review only when the verified current review is a clean match."
       }
     }
   }

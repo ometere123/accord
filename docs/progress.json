@@ -8,7 +8,7 @@
     "recovery": "DONE",
     "monid_optional": "INSPECTED_NOT_RUN",
     "verification": "PARTIAL",
-    "submission": "PENDING"
+    "submission": "PREPARED_LOCAL"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -98,11 +98,17 @@
       "status": "PASS",
       "mode": "offline fixture/browser",
       "result": "25 domain controls, 5 Playwright checks including a different desk purchase with its own IDs, typecheck, lint, build; evidence/check.log"
+    },
+    {
+      "command": "scripts/check.sh with trusted generated component rendering",
+      "status": "PASS",
+      "mode": "offline fixture/replay browser",
+      "result": "25 domain controls, 6 browser checks including generated false-match rejection, typecheck, lint, build; evidence/check.log"
     }
   ],
   "blockers": [
     "OpenUI free Gemini aliases currently return provider HTTP 500/SSE internal_server_error; live generated review and actions unavailable"
   ],
-  "last_safe_revision": "1a48476",
-  "next_action": "Restore working free OpenUI model, verify two live streamed compositions and actions, then complete full evaluation and authorized preview preparation."
+  "last_safe_revision": "a329c39",
+  "next_action": "Obtain usable live free OpenUI generation, verify two compositions/actions, then enforce a public endpoint budget gate and deploy an authorized protected preview."
 }

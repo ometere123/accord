@@ -25,14 +25,14 @@ test('late generated response cannot restore an older revision',async({page})=>{
  await page.route('**/api/review',async route=>{
   requests++;
   if(requests===1){await new Promise(resolve=>setTimeout(resolve,500));await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([MatchSummary("old-review")])'}).catch(()=>{});return}
-  await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([MatchSummary("current-review")])'});
+  await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([ReviewSummary("current-review", 2)])'});
  });
  await page.goto('/');
  await page.getByRole('button',{name:'Load original sample'}).click();
  await page.getByRole('button',{name:'Review this revision'}).click();
  await page.getByRole('button',{name:'Accepted amendment',exact:true}).click();
  await page.getByRole('button',{name:'Review this revision'}).click();
- await expect(page.getByText('current-review')).toBeVisible();
+ await expect(page.getByText('Verified review summary')).toBeVisible();
  await page.waitForTimeout(700);
  await expect(page.getByText('old-review')).toHaveCount(0);
 });
@@ -42,7 +42,7 @@ test('rendered OpenUI action resolves a current supported issue',async({page})=>
  await page.goto('/');
  await page.getByRole('button',{name:'Load original sample'}).click();
  await page.getByRole('button',{name:'Review this revision'}).click();
- await page.getByRole('button',{name:'Select discount for correction'}).click();
+ await page.getByRole('button',{name:/Select Discount/}).click();
  await expect(page.getByText('1 selected supported issues.')).toBeVisible();
  await expect(page.getByRole('button',{name:'Create draft'})).toBeEnabled();
 });
@@ -58,4 +58,12 @@ test('custom one-item purchase reaches verified review',async({page})=>{
  await page.getByRole('button',{name:'Select issue'}).click();
  await page.getByRole('button',{name:'Create draft'}).click();
  await expect(page.getByText('Subject: Request to correct invoice for PO-125',{exact:false})).toBeVisible();
+});
+
+test('generated false match cannot override unresolved review',async({page})=>{
+ await page.route('**/api/review',route=>route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([MatchSummary("fake"), PriceBreakdown("bogus", @ToAssistant("select:bogus"))])'}));
+ await page.goto('/');await page.getByRole('button',{name:'Unaccepted amendment'}).click();await page.getByRole('button',{name:'Review this revision'}).click();
+ await expect(page.getByText('Review required · no confirmed total claim')).toBeVisible();
+ await expect(page.getByText('Ready for review · verified clean match')).toHaveCount(0);
+ await expect(page.getByText('bogus')).toHaveCount(0);
 });
