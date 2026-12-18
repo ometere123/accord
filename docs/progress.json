@@ -169,7 +169,7 @@
   "blockers": [
     "Protected public preview requires owner-managed Vercel secrets and durable cross-instance spending gate; independent human or holdout evaluation and submission remain outstanding."
   ],
-  "last_safe_revision": "56965ab",
+  "last_safe_revision": "9113f03",
   "next_action": "Owner configures protected Vercel preview and durable spending gate, then verifies deployed URL; independent trials, demo video and submission remain owner-controlled.",
   "resource_usage": {
     "gemini_inference_requests": 13,
