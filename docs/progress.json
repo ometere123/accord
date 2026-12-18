@@ -1,13 +1,13 @@
 {
   "goal": "Accord core review and export",
-  "status": "IN_PROGRESS",
+  "status": "PARTIAL",
   "milestones": {
     "preflight": "DONE",
     "core": "DONE",
     "openui": "LIVE_VERIFIED_DIRECT_GEMINI",
     "recovery": "DONE",
     "monid_optional": "LIVE_VERIFIED_IN_APP",
-    "verification": "FINAL_GATE_PENDING",
+    "verification": "LOCAL_GATE_PASS",
     "submission": "PREPARED_NOT_PUBLISHED"
   },
   "decisions": [
@@ -152,13 +152,25 @@
       "status": "PASS",
       "mode": "offline mocked provider",
       "result": "Four clean controls plus supported and held cases; tests/browser/matrix.spec.ts"
+    },
+    {
+      "command": "Isolated supplier-only and stale-response mutations",
+      "status": "PASS",
+      "mode": "temporary Git worktree plus browser replay",
+      "result": "Both mutants killed; evidence/mutations.json; worktree removed"
+    },
+    {
+      "command": "scripts/check.sh final gate",
+      "status": "PASS",
+      "mode": "offline mocked provider",
+      "result": "25 domain tests, 8 Playwright tests including 15-case matrix, typecheck, lint, production build; evidence/check.log; no provider calls"
     }
   ],
   "blockers": [
-    "Protected public preview requires owner-managed Vercel secrets and a durable cross-instance spending gate; independent holdout and mutation controls remain unevaluated."
+    "Protected public preview requires owner-managed Vercel secrets and durable cross-instance spending gate; independent human or holdout evaluation and submission remain outstanding."
   ],
-  "last_safe_revision": "8911bd2",
-  "next_action": "Run one final scripts/check.sh, commit source and evidence, then hand off protected Vercel preview and submission tasks without claiming deployment.",
+  "last_safe_revision": "56965ab",
+  "next_action": "Owner configures protected Vercel preview and durable spending gate, then verifies deployed URL; independent trials, demo video and submission remain owner-controlled.",
   "resource_usage": {
     "gemini_inference_requests": 13,
     "gemini_limit": 20,

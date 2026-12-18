@@ -21,4 +21,4 @@ The author-created UI matrix exercises 15 cases, including four clean or legitim
 
 ## Remaining acceptance and delivery limits
 
-The local gate and sponsor paths have passed on authored synthetic cases. The baseline comparison with human operators, independent holdout cases and mutation controls have not yet been completed. A protected Vercel preview, one-minute video, social post and final hackathon submission are not done. Do not claim production security or adoption from these tests.
+The local gate and sponsor paths have passed on authored synthetic cases. The baseline comparison with human operators and independent holdout cases have not yet been completed. Two isolated mutation controls were killed: supplier-only supersession changed the held result to CHECKED, and removing the late-response revision guard displayed a stale generated control while a newer response was pending. See `evidence/mutations.json`. A protected Vercel preview, one-minute video, social post and final hackathon submission are not done. Do not claim production security or adoption from these tests.

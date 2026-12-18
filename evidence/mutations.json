@@ -1,0 +1,20 @@
+{
+  "mode": "isolated temporary Git worktree",
+  "base_commit": "56965ab",
+  "results": [
+    {
+      "mutation": "replace supplier-only unresolved hold with false",
+      "expected": "REVIEW_REQUIRED",
+      "mutant_observed": "CHECKED",
+      "result": "killed"
+    },
+    {
+      "mutation": "remove the asynchronous review revision guard",
+      "control": "old OpenUI response arrives while the new response is pending, with fetch abort deliberately ignored",
+      "expected": "no stale generated discount button",
+      "mutant_observed": "one stale generated discount button",
+      "result": "killed"
+    }
+  ],
+  "recovery": "Temporary worktree and its server were removed; the main checkout was not mutated."
+}

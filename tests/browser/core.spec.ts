@@ -26,7 +26,8 @@ test('late generated response cannot restore an older revision',async({page})=>{
  let requests=0;
  await page.route('**/api/review',async route=>{
   requests++;
-  if(requests===1){await new Promise(resolve=>setTimeout(resolve,500));await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([MatchSummary("old-review")])'}).catch(()=>{});return}
+  if(requests===1){await new Promise(resolve=>setTimeout(resolve,500));await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([PriceBreakdown("discount", @ToAssistant("select:discount"))])'}).catch(()=>{});return}
+  await new Promise(resolve=>setTimeout(resolve,1200));
   await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([ReviewSummary("current-review", 2)])'});
  });
  await page.goto('/');
@@ -34,9 +35,8 @@ test('late generated response cannot restore an older revision',async({page})=>{
  await page.getByRole('button',{name:'Review this revision'}).click();
  await page.getByRole('button',{name:'Accepted amendment',exact:true}).click();
  await page.getByRole('button',{name:'Review this revision'}).click();
- await expect(page.getByText('Verified review summary')).toBeVisible();
  await page.waitForTimeout(700);
- await expect(page.getByText('old-review')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:/Select Discount/})).toHaveCount(0);
  await expect(page.getByText('Verified review summary')).toBeVisible();
 });
 
