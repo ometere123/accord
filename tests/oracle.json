@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "currency": "NGN",
+  "amount_unit": "major NGN; convert to integer kobo in implementation",
+  "assumption": "Reviewer has confirmed supported terms; no tax, same supplier, purchase and SKU.",
+  "cases": [
+    {"id":"original","amendment":null,"invoice":"invoice.txt","agreed":3800000,"invoiced":4180000,"supported_delta":380000,"supported_issues":[{"key":"discount","delta":200000,"refs":["M2","M3","I2"]},{"key":"delivery","delta":180000,"refs":["M2","M3","I3"]},{"key":"warranty","delta":null,"refs":["M2","M3","I6"]}],"unresolved":[]},
+    {"id":"accepted-amendment","amendment":"accepted-amendment.txt","invoice":"invoice.txt","agreed":3980000,"invoiced":4180000,"supported_delta":200000,"supported_issues":[{"key":"discount","delta":200000},{"key":"warranty","delta":null}],"unresolved":[]},
+    {"id":"unaccepted-amendment","amendment":"unaccepted-amendment.txt","invoice":"invoice.txt","last_confirmed_agreed":3800000,"invoiced":4180000,"supported_delta_lower_bound":200000,"confirmed_total_delta":null,"supported_issues":[{"key":"discount","delta":200000},{"key":"warranty","delta":null}],"unresolved":["delivery"],"status":"REVIEW_REQUIRED","note":"Delivery difference against last confirmed terms may be displayed as a proposed variance, not a supported claim while unresolved."},
+    {"id":"corrected","amendment":null,"invoice":"corrected-invoice.txt","agreed":3800000,"invoiced":3800000,"supported_delta":0,"supported_issues":[],"unresolved":[]},
+    {"id":"matched-amendment","amendment":"accepted-amendment.txt","invoice":"matched-amendment-invoice.txt","agreed":3980000,"invoiced":3980000,"supported_delta":0,"supported_issues":[],"unresolved":[]}
+  ]
+}

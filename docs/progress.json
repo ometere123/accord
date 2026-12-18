@@ -1,0 +1,54 @@
+{
+  "goal": "Accord core review and export",
+  "status": "PARTIAL",
+  "milestones": {
+    "preflight": "DONE",
+    "core": "DONE",
+    "openui": "BLOCKED",
+    "recovery": "DONE",
+    "monid_optional": "INSPECTED_NOT_RUN",
+    "verification": "PARTIAL",
+    "submission": "PENDING"
+  },
+  "decisions": [
+    "One purchase and currency, browser-memory custom inputs",
+    "Export requires confirmed same-revision evidence",
+    "Use free OpenUI gateway model from live catalog"
+  ],
+  "checks": [
+    {
+      "command": "GET https://api.thesys.dev/v1/models",
+      "status": "PASS",
+      "mode": "live",
+      "result": "Free models listed; credentials accepted"
+    },
+    {
+      "command": "openui create",
+      "status": "FAIL",
+      "result": "CLI could not fetch template catalog; use manual scaffold"
+    },
+    {
+      "command": "scripts/check.sh",
+      "status": "PASS",
+      "mode": "offline",
+      "result": "Typecheck, lint, 12 domain controls, 1 browser smoke, production build passed; evidence/check.log"
+    },
+    {
+      "command": "POST OpenUI gateway with free models",
+      "status": "BLOCKED",
+      "mode": "live",
+      "result": "429 insufficient_balance for recursive/flint-v1.1:free, z-ai/glm-5.3:free, liquid/lfm-3-1.7b:free, scaledown/toolcall-fast:free"
+    },
+    {
+      "command": "Monid discover and inspect context.dev /parse",
+      "status": "PASS",
+      "mode": "live read-only",
+      "result": "Public HTTPS file URL <=25 MB; $0.002 base; OCR additional and $0.102 hold; no run"
+    }
+  ],
+  "blockers": [
+    "OpenUI gateway requires credits or BYOK despite free model listing; live generated review and actions unavailable"
+  ],
+  "last_safe_revision": null,
+  "next_action": "Re-run scripts/check.sh, then restore gateway access and verify two streamed compositions with browser actions"
+}

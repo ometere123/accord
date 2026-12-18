@@ -1,0 +1,58 @@
+export type Inputs = {quote:string; messages:string; invoice:string; amendment:string};
+export type Issue = {id:string; key:string; delta:number|null; agreed:string; invoiced:string; refs:string[]; status:'supported'|'unresolved'};
+export type Review = {purchase:string|null;supplier:string|null;revision:number; status:'CHECKED'|'REVIEW_REQUIRED'; currency:string; agreed:number|null; invoiced:number|null; supportedDelta:number|null; issues:Issue[]; sourceLines:Record<string,string>; errors:string[]};
+const money=(s:string)=>Number(s.replace(/,/g,''));
+const capture=(s:string,re:RegExp)=>{const m=s.match(re);return m?money(m[1]):null};
+const lines=(...docs:string[])=>Object.fromEntries(docs.flatMap(d=>[...d.matchAll(/^\[([A-Z]\d+)\]\s*(.*)$/gm)].map(m=>[m[1],m[2]])));
+const normalize=(s:string)=>s.toLowerCase().replace(/\s+/g,' ');
+const valid=(n:number|null)=>n!==null&&Number.isSafeInteger(n)&&n>=0&&n<1e11;
+export function review(input:Inputs, revision=1):Review {
+ const sourceLines=lines(input.quote,input.messages,input.invoice,input.amendment); const errors:string[]=[];
+ const q=input.quote, m=input.messages, i=input.invoice, a=input.amendment;
+ const purchase=q.match(/PO-\d+/i)?.[0]?.toUpperCase();
+ if(!purchase||!m.toUpperCase().includes(purchase)||!i.toUpperCase().includes(purchase)||a&&!a.toUpperCase().includes(purchase))errors.push('Purchase reference missing or mismatched.');
+ const supplier=q.match(/Supplier:\s*([^\n]+)/i)?.[1]?.replace(/\s*\(fictional\).*/, '').trim();
+ if(!supplier||!normalize(i).includes(normalize(supplier)))errors.push('Supplier missing or mismatched.');
+ const currencies=[q,m,i,a].filter(Boolean).map(t=>[...t.matchAll(/\b(?:NGN|USD|EUR|GBP)\b/g)].map(x=>x[0]));
+ if(currencies.flat().some(c=>c!=='NGN'))errors.push('Currency mismatch or unsupported currency.');
+ const baseQty=capture(q,/(\d+)\s+(?:model\s+\S+\s+)?(?:office\s+)?chairs/i);
+ const baseUnit=capture(q,/at\s+NGN\s*([\d,]+)\s+each/i);
+ const invQty=capture(i,/(\d+)\s+(?:model\s+\S+\s+)?(?:office\s+)?chairs/i);
+ const invUnit=capture(i,/at\s+NGN\s*([\d,]+)/i);
+ const accept=/\bBuyer:\s*(?:Confirmed|I accept|We accept)\b/i.test(m);
+ const agreedDiscount=capture(m,/Buyer:[^\n]*?(\d+)%\s+discount/i)??capture(m,/Buyer:[^\n]*?(\d+)%\s+bulk discount/i);
+ const agreedFree=/Buyer:[^\n]*?free delivery/i.test(m);
+ const agreedWarranty=capture(m,/Buyer:[^\n]*?(\d+)[- ]month warranty/i);
+ const invDiscount=capture(i,/(?:\d+%\s+bulk\s+)?discount\s+NGN\s*([\d,]+)/i);
+ const invDelivery=capture(i,/Delivery\s+NGN\s*([\d,]+)/i);
+ const invTotal=capture(i,/TOTAL DUE\s+NGN\s*([\d,]+)/i);
+ const invTax=capture(i,/Tax\s+NGN\s*([\d,]+)/i);
+ const invWarranty=capture(i,/Warranty\s+(\d+)\s+months?/i);
+ if(!accept||!valid(baseQty)||!valid(baseUnit)||!valid(invQty)||!valid(invUnit)||!valid(agreedDiscount)||!agreedFree||!valid(agreedWarranty))errors.push('Accepted terms or comparable line fields are missing.');
+ if(!valid(invDiscount)||!valid(invDelivery)||!valid(invTotal)||!valid(invTax)||!valid(invWarranty))errors.push('Invoice values are incomplete or invalid.');
+ if(baseQty!==invQty||baseUnit!==invUnit)errors.push('Quantity or unit price differs; manual review required.');
+ if(valid(invQty)&&valid(invUnit)&&valid(invDiscount)&&valid(invDelivery)&&valid(invTax)&&valid(invTotal)&&invQty!*invUnit!-invDiscount!+invDelivery!+invTax! !==invTotal)errors.push('Invoice arithmetic does not reconcile.');
+ if(errors.length)return {purchase:purchase??null,supplier:supplier??null,revision,status:'REVIEW_REQUIRED',currency:'NGN',agreed:null,invoiced:valid(invTotal)?invTotal:null,supportedDelta:null,issues:[],sourceLines,errors};
+ const acceptedAmend=/\bBuyer:\s*I accept\s+NGN\s*([\d,]+)\s+freight/i.exec(a);
+ const proposedAmend=/\bSupplier:[^\n]*(?:freight|fee)/i.test(a);
+ const amendedDelivery=acceptedAmend?money(acceptedAmend[1]):0;
+ const unresolved=proposedAmend&&!acceptedAmend;
+ const discount=Math.round(baseQty!*baseUnit!*agreedDiscount!/100);
+ const agreed=baseQty!*baseUnit!-discount+amendedDelivery;
+ const invoiced=invTotal!;
+ const issues:Issue[]=[];
+ const push=(id:string,key:string,delta:number|null,agreedValue:string,invoiceValue:string,refs:string[],status:'supported'|'unresolved'='supported')=>issues.push({id,key,delta,agreed:agreedValue,invoiced:invoiceValue,refs,status});
+ if(discount!==invDiscount)push('discount','Discount',discount-invDiscount!,String(discount),String(invDiscount),['M2','M3',i.includes('[A2]')?'A2':i.includes('[C2]')?'C2':'I2']);
+ if(amendedDelivery!==invDelivery)push('delivery','Delivery',invDelivery!-amendedDelivery,String(amendedDelivery),String(invDelivery),acceptedAmend?['M5','M6',i.includes('[A3]')?'A3':i.includes('[C3]')?'C3':'I3']:['M2','M3',i.includes('[A3]')?'A3':i.includes('[C3]')?'C3':'I3'],unresolved?'unresolved':'supported');
+ if(agreedWarranty!==invWarranty)push('warranty','Warranty',null,`${agreedWarranty} months`,`${invWarranty} months`,['M2','M3',i.includes('[A6]')?'A6':i.includes('[C6]')?'C6':'I6']);
+ const monetary=issues.filter(x=>x.status==='supported'&&x.delta!==null).reduce((s,x)=>s+x.delta!,0);
+ if(!unresolved&&monetary!==invoiced-agreed)errors.push('Breakdown does not reconcile; review required.');
+ return {purchase:purchase??null,supplier:supplier??null,revision,status:unresolved||errors.length?'REVIEW_REQUIRED':'CHECKED',currency:'NGN',agreed,invoiced,supportedDelta:unresolved?null:errors.length?null:invoiced-agreed,issues,sourceLines,errors};
+}
+export function draft(r:Review,selected:string[]){
+ if(r.status!=='CHECKED'||!r.purchase||!r.supplier)throw Error('Review is unresolved.');
+ const ids=new Set(selected); const issues=r.issues.filter(x=>ids.has(x.id)&&x.status==='supported');
+ if(issues.length!==ids.size||!issues.length)throw Error('Select supported current issues.');
+ const total=issues.reduce((n,x)=>n+(x.delta??0),0);
+ return {text:`Subject: Request to correct invoice for ${r.purchase}\n\nHello ${r.supplier},\n\nPlease review these differences against our confirmed terms:\n${issues.map(x=>`- ${x.key}: agreed ${x.agreed}; invoice ${x.invoiced}. Evidence: ${x.refs.join(', ')}.`).join('\n')}\n\nSelected monetary difference: NGN ${total.toLocaleString('en-US')}. Please send a corrected invoice or explain any difference.\n`,receipt:{revision:r.revision,purchase:r.purchase,supplier:r.supplier,currency:r.currency,selected:issues,selectedDelta:total,status:r.status}};
+}

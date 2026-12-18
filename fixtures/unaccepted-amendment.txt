@@ -1,0 +1,3 @@
+SYNTHETIC DEMO — APPEND TO NEGOTIATION, PO-024
+[M5] 2026-12-13 10:00 Supplier: Our carrier can only deliver with NGN 180,000 freight. Can we reinstate that fee for PO-024? All other terms remain the same.
+[M6] 2026-12-13 10:05 Buyer: I'll check with the owner and let you know.

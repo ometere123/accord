@@ -1,0 +1,9 @@
+SYNTHETIC DEMO — QUOTE Q-024
+Supplier: Cedar Office Supply (fictional)
+Buyer: Meridian Studio (fictional)
+Purchase: PO-024 | Date: 2026-12-12 | Currency: NGN
+[Q1] 100 office chairs, model C-1, at NGN 40,000 each.
+[Q2] Subtotal NGN 4,000,000. Tax NGN 0.
+[Q3] Delivery NGN 180,000. Total NGN 4,180,000.
+[Q4] Warranty 12 months. Payment due 30 days after invoice.
+[Q5] Quote open for buyer acceptance; later agreed terms may amend it.

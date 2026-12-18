@@ -1,0 +1,260 @@
+{
+  "root": "Stack",
+  "components": {
+    "Stack": {
+      "signature": "Stack(items: any[])",
+      "description": "A vertical review workspace. Arrange sections for the case."
+    },
+    "ReviewSummary": {
+      "signature": "ReviewSummary(reviewId: string, revision: number)",
+      "description": "Show the current review totals and status. Values are looked up by the app; provide no amounts."
+    },
+    "EvidencePair": {
+      "signature": "EvidencePair(differenceId: string, action?: ActionExpression)",
+      "description": "Interactive evidence inspection for one supported difference ID."
+    },
+    "PriceBreakdown": {
+      "signature": "PriceBreakdown(differenceId: string, action?: ActionExpression)",
+      "description": "Show an independently calculated monetary issue by ID and allow selection."
+    },
+    "TermsComparison": {
+      "signature": "TermsComparison(differenceId: string, action?: ActionExpression)",
+      "description": "Show a nonmonetary term difference by ID and allow selection."
+    },
+    "ClarificationPanel": {
+      "signature": "ClarificationPanel(unresolvedId: string, action?: ActionExpression)",
+      "description": "Call attention to an unresolved amendment. No monetary claim."
+    },
+    "DisputeComposer": {
+      "signature": "DisputeComposer(reviewId: string, action?: ActionExpression)",
+      "description": "Offer the app-validated create draft action."
+    },
+    "MatchSummary": {
+      "signature": "MatchSummary(reviewId: string)",
+      "description": "A clean match needs no correction. Display ready for review."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Stack": {
+        "$ref": "#/$defs/Stack"
+      },
+      "ReviewSummary": {
+        "$ref": "#/$defs/ReviewSummary"
+      },
+      "EvidencePair": {
+        "$ref": "#/$defs/EvidencePair"
+      },
+      "PriceBreakdown": {
+        "$ref": "#/$defs/PriceBreakdown"
+      },
+      "TermsComparison": {
+        "$ref": "#/$defs/TermsComparison"
+      },
+      "ClarificationPanel": {
+        "$ref": "#/$defs/ClarificationPanel"
+      },
+      "DisputeComposer": {
+        "$ref": "#/$defs/DisputeComposer"
+      },
+      "MatchSummary": {
+        "$ref": "#/$defs/MatchSummary"
+      }
+    },
+    "required": [
+      "Stack",
+      "ReviewSummary",
+      "EvidencePair",
+      "PriceBreakdown",
+      "TermsComparison",
+      "ClarificationPanel",
+      "DisputeComposer",
+      "MatchSummary"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Stack": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "A vertical review workspace. Arrange sections for the case."
+      },
+      "ReviewSummary": {
+        "type": "object",
+        "properties": {
+          "reviewId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reviewId",
+          "revision"
+        ],
+        "additionalProperties": false,
+        "description": "Show the current review totals and status. Values are looked up by the app; provide no amounts."
+      },
+      "EvidencePair": {
+        "type": "object",
+        "properties": {
+          "differenceId": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "differenceId"
+        ],
+        "additionalProperties": false,
+        "description": "Interactive evidence inspection for one supported difference ID."
+      },
+      "ActionExpression": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "open_url"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "continue_conversation"
+              },
+              "context": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PriceBreakdown": {
+        "type": "object",
+        "properties": {
+          "differenceId": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "differenceId"
+        ],
+        "additionalProperties": false,
+        "description": "Show an independently calculated monetary issue by ID and allow selection."
+      },
+      "TermsComparison": {
+        "type": "object",
+        "properties": {
+          "differenceId": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "differenceId"
+        ],
+        "additionalProperties": false,
+        "description": "Show a nonmonetary term difference by ID and allow selection."
+      },
+      "ClarificationPanel": {
+        "type": "object",
+        "properties": {
+          "unresolvedId": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "unresolvedId"
+        ],
+        "additionalProperties": false,
+        "description": "Call attention to an unresolved amendment. No monetary claim."
+      },
+      "DisputeComposer": {
+        "type": "object",
+        "properties": {
+          "reviewId": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "reviewId"
+        ],
+        "additionalProperties": false,
+        "description": "Offer the app-validated create draft action."
+      },
+      "MatchSummary": {
+        "type": "object",
+        "properties": {
+          "reviewId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reviewId"
+        ],
+        "additionalProperties": false,
+        "description": "A clean match needs no correction. Display ready for review."
+      }
+    }
+  }
+}

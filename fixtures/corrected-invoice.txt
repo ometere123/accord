@@ -1,0 +1,11 @@
+SYNTHETIC DEMO — CORRECTED INVOICE INV-024-R1
+Issuer: Cedar Office Supply (fictional)
+Bill to: Meridian Studio (fictional)
+Purchase: PO-024 | Quote Q-024 | Date 2026-12-16 | Currency NGN
+[C1] 100 model C-1 office chairs at NGN 40,000 = NGN 4,000,000
+[C2] 5% bulk discount NGN 200,000
+[C3] Delivery NGN 0
+[C4] Tax NGN 0
+[C5] TOTAL DUE NGN 3,800,000
+[C6] Warranty 12 months
+[C7] Payment due 30 days after invoice

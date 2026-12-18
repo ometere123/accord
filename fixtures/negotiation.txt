@@ -1,0 +1,5 @@
+SYNTHETIC DEMO — PURCHASE PO-024, QUOTE Q-024
+[M1] 2026-12-12 09:00 Buyer: We need 100 model C-1 chairs. Can you give a 5% bulk discount and include delivery?
+[M2] 2026-12-12 09:05 Supplier: Yes. NGN 40,000 per chair, 5% off the chair subtotal, delivery free, tax zero. Total is NGN 3,800,000. Warranty 12 months and payment 30 days after invoice.
+[M3] 2026-12-12 09:10 Buyer: Confirmed for PO-024: 100 C-1 chairs at NGN 40,000 each, 5% discount, free delivery, no tax, NGN 3,800,000 total, 12-month warranty, net 30 days. Please issue the invoice on those terms.
+[M4] 2026-12-12 09:11 Supplier: Confirmed, invoice will follow.

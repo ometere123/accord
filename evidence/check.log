@@ -1,0 +1,62 @@
+
+> accord@0.1.0 typecheck
+> tsc --noEmit
+
+
+> accord@0.1.0 lint
+> eslint .
+
+
+> accord@0.1.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /workspace/accord
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  22:30:25
+   Duration  217ms (transform 37ms, setup 0ms, import 51ms, tests 23ms, environment 0ms)
+
+
+> accord@0.1.0 browser
+> playwright test
+
+
+Running 1 test using 1 worker
+
+(node:2672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/core.spec.ts:2:1 › synthetic controls and revision invalidation (1.1s)
+
+  1 passed (1.7s)
+
+> accord@0.1.0 build
+> next build
+
+▲ Next.js 16.1.3 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.6s
+  Running TypeScript ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/4) ...
+  Generating static pages using 2 workers (1/4) 
+  Generating static pages using 2 workers (2/4) 
+  Generating static pages using 2 workers (3/4) 
+✓ Generating static pages using 2 workers (4/4) in 193.7ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ƒ /api/review
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

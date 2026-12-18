@@ -1,0 +1,15 @@
+# Verification record
+
+The frozen synthetic source texts are in `fixtures/`; the hand-derived oracle is in `tests/oracle.json` and is never passed to the provider. The current domain tests cover 12 authored controls. They do not establish 90% end-to-end task success or independent customer demand.
+
+| Claim | Evidence | Boundary |
+|---|---|---|
+| Original supported difference NGN 380,000 and separate warranty issue | `tests/domain.test.ts`, browser smoke | Synthetic fixture, parser-specific |
+| Accepted amendment yields NGN 200,000 | Same | Claimed roles, not authenticated |
+| Supplier-only amendment held | Same | Draft blocked for unresolved review |
+| Corrected and amended invoices clean | Same | Fixture controls |
+| Revision invalidates old draft | `tests/browser/core.spec.ts` | Browser tab memory only |
+| OpenUI gateway connected | Live GET `/v1/models` and POST `/v1/chat/completions` | Generation blocked by `429 insufficient_balance`; no live generated UI verified |
+| Monid converter found and priced | Live `/v1/discover`, `/v1/inspect` | No extraction run |
+
+`script/check.sh` is the local and CI gate (actual path: `scripts/check.sh`). The current build is **PARTIAL** because real OpenUI streaming, a working OpenUI action, and the full acceptance matrix remain unverified. No deployment has been prepared with authorized remote credentials.
