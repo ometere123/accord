@@ -11,7 +11,8 @@
     "submission": "PREPARED_NOT_PUBLISHED",
     "spending_controls": "IMPLEMENTED_AND_LIVE_REDIS_VALIDATED",
     "vercel_project": "CREATED_SSO_PROTECTED",
-    "preview_deployment": "STAGING_BUILD_READY_PENDING_FINAL_DEPLOYMENT_CHECK"
+    "preview_deployment": "READY_PROTECTED_STAGING",
+    "browser_verification": "AUTHENTICATED_HTML_AND_UNAUTHENTICATED_SSO_REDIRECT_VERIFIED; VISUAL_BROWSER_UNAVAILABLE"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -203,14 +204,27 @@
       "status": "BUILDING",
       "mode": "connected Vercel account",
       "result": "Staging target was explicitly requested. One earlier deployment submitted without a target defaulted to production and was canceled before completion. Active staging build ID dpl_8eqaJawZDskGG7aUKUV3R2WfZ3jc. No browser verification claim yet."
+    },
+    {
+      "command": "Protected staging deployment verification",
+      "status": "PASS_WITH_VISUAL_LIMITATION",
+      "mode": "authenticated Vercel fetch plus unauthenticated HTTPS check",
+      "result": "Staging deployment dpl_9KY1jVTTWsjZb9yCpe4wneUtvX1M READY. Authenticated fetch HTTP 200 includes Accord title, headline and synthetic sample workspace; no-auth request redirects HTTP 302 to Vercel SSO. CUA/browser runtime could not initialize; no deployed visual or interactive browser verification claimed."
+    },
+    {
+      "command": "Vercel preview environment configuration audit",
+      "status": "PASS",
+      "mode": "read-only metadata; values withheld",
+      "result": "Preview targets contain sensitive Gemini, Gateway, Monid, Upstash URL/token variables and plain flags. Generation and Monid remain false; remaining Gemini cap 7, per-minute cap 8."
     }
   ],
   "blockers": [
-    "Connected browser runtime is unavailable in this session; protected URL content has been fetched with the authenticated Vercel fetch tool. Need final browser/UI verification if accessible.",
-    "Preview Gemini and Monid routes intentionally remain disabled until the user authorizes their activation and the deployed guard has passed review. Independent user study, recorded demo and submission remain outstanding."
+    "Visual interactive browser verification of the deployed page was unavailable because the connected browser runtime failed initialization. The Vercel authenticated fetch and unauthenticated SSO redirect are verified; the user can review the protected preview in their authenticated browser.",
+    "Live Gemini and Monid routes intentionally remain disabled in the preview. Enable only after owner review; cumulative usage remains 13/20 requests and $0.004/$0.05 Monid.",
+    "Independent purchasing-operator/holdout study, recorded demo, social post and final hackathon submission remain outstanding by scope."
   ],
-  "last_safe_revision": "e18b02d",
-  "next_action": "Confirm staging deployment READY and protected URL; complete deployed browser review or report browser runtime limitation; prepare final screenshots and concise demo notes.",
+  "last_safe_revision": "b94611a6f8cb499b375220a68a1a9921161743a3",
+  "next_action": "Owner reviews the protected staging URL and decides whether to authorize preview live routes or request a visual browser pass in an available session.",
   "resource_usage": {
     "gemini_inference_requests": 13,
     "gemini_limit": 20,

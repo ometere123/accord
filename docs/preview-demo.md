@@ -2,7 +2,11 @@
 
 ## Access
 
-Vercel project: `accord-preview`. The project is protected with Vercel Authentication for every deployment type. Add the exact preview deployment URL here once a build is ready. The preview is a review build only; it is not a production release.
+Vercel project: `accord-preview`. The project is protected with Vercel Authentication for every deployment type.
+
+Protected staging URL: https://accord-preview-fzzqizcib-delealufejoel-4184s-projects.vercel.app/
+
+Deployment: `dpl_9KY1jVTTWsjZb9yCpe4wneUtvX1M`, state `READY`, target `staging`, built from local commit `b94611a`. A no-credentials HTTP check returned a redirect to Vercel SSO; an authenticated Vercel fetch returned HTTP 200 with the Accord title, headline and synthetic sample workspace. The browser-control runtime was unavailable in this session, so there is no deployed visual screenshot or claim of interactive browser verification. The screenshots below are from prior verified local live sessions.
 
 ## Demo path
 
