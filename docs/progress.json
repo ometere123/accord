@@ -328,7 +328,7 @@
     "Official Burn The Chat current deadline, eligibility, submission fields, destination, and whether final submission requires owner action have not been verified from an authoritative event source. Entry remains unsubmitted.",
     "Automated speech transcription is not shipped. The three synthetic Gemini audio outputs had raw WER 33.3%, 48.6%, and 31.0%, and French omitted buyer attribution; Google Free Tier terms prohibit confidential or personal data."
   ],
-  "last_safe_revision": "62d1b29f727632be5fa7ed474165ac4d39f442b5",
+  "last_safe_revision": "26dae56 (production source remains 62d1b29)",
   "next_action": "Review final evidence and submission materials; verify official Burn The Chat submission requirements/deadline and obtain owner authorization before submitting. Do not enable private-evidence Gemini, production Monid, paid routes, or social publication.",
   "resource_usage": {
     "gemini_inference_requests": 17,
