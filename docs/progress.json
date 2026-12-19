@@ -11,7 +11,7 @@
     "submission": "PREPARED_NOT_SUBMITTED",
     "spending_controls": "IMPLEMENTED_AND_LIVE_REDIS_VALIDATED",
     "vercel_project": "CREATED_SSO_PROTECTED",
-    "preview_deployment": "READY_PROTECTED_STAGING",
+    "preview_deployment": "READY_SSO_PROTECTED dpl_7nFG6SsTVUdvKRpYnRgztE9HZuGC",
     "browser_verification": "AUTHENTICATED_HTML_AND_UNAUTHENTICATED_SSO_REDIRECT_VERIFIED; VISUAL_BROWSER_UNAVAILABLE",
     "audio_evaluation": "DONE_LOCAL_WHISPER_QUALITY_REJECTED_MANUAL_FALLBACK_VERIFIED",
     "product_evolution": "DONE_TWO_TASK_INTAKE_LOCAL_OCR_PDF_AUDIO_FALLBACK_DEMO",
@@ -19,7 +19,8 @@
     "production_environment": "NO_PROVIDER_SECRETS_IN_PRODUCTION; PREVIEW_SECRETS_ONLY",
     "production_protection": "SSO_PREVIEW_ONLY",
     "production_deployment": "READY dpl_ACYGBf2DrrNen4DNpttSxpd8u3oW",
-    "production_verification": "PASS_PLAYWRIGHT_PUBLIC_HOME_DEMO_ACTION_MOBILE_AND_NO_SPEND_DEMO"
+    "production_verification": "PASS_PLAYWRIGHT_PUBLIC_HOME_DEMO_ACTION_MOBILE_AND_NO_SPEND_DEMO",
+    "preview_browser_verification": "PASS_UNAUTHENTICATED_REDIRECT_TO_VERCEL_SSO_LOGIN"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -267,6 +268,12 @@
       "status": "BLOCKED_OUTBOUND_NETWORK",
       "mode": "Playwright from build environment",
       "result": "POST attempt failed at TCP connect ECONNREFUSED before receiving an HTTP response; no status is claimed. Safety is configured fail-closed: production has no provider flags or credentials, and production route code returns 503 unless the corresponding flag is true. No Gemini/Monid request or cost occurred."
+    },
+    {
+      "command": "Protected staging deployment from final release commit",
+      "status": "PASS",
+      "mode": "Vercel SSO-protected staging target plus unauthenticated Chromium request",
+      "result": "Deployment dpl_7nFG6SsTVUdvKRpYnRgztE9HZuGC READY from commit baf28fa6dada851f93ec232d73cf9d9ca0a23513. Project SSO protection enabled for Preview. Unauthenticated Chromium reached Vercel login redirect, not app content. Preview live flags confirmed false; request caps retained at 8/minute and 7 Gemini requests."
     }
   ],
   "blockers": [
@@ -274,7 +281,7 @@
     "Reliable automated transcription failed the synthetic quality gate; local audio upload/recording/playback with manual editable transcript remains available. Public production POST status could not be observed because the environment refused outbound POST connections; Production has no provider secrets/flags and both route handlers explicitly return 503 unless enabled."
   ],
   "last_safe_revision": "22e92ad79f4f3d40c3b8ceb9b1ccbf0341ae5373",
-  "next_action": "Owner review of public production demo and prepared judging materials. Do not submit the hackathon entry or post socially without authorization.",
+  "next_action": "Owner review of public production demo and prepared judging materials. Do not submit the hackathon entry or publish social posts without authorization.",
   "resource_usage": {
     "gemini_inference_requests": 13,
     "gemini_limit": 20,

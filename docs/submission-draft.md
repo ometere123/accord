@@ -13,11 +13,13 @@ Monid's `context.dev /parse` converts the synthetic sample invoice PDF to Markdo
 
 ## Evidence and limitations
 
-The local gate passed 25 domain tests and eight browser tests, including a 15-case authored comparison matrix. Live browser evidence covers two generated OpenUI compositions and actions. The synthetic Monid extraction was run with OCR off. These checks do not establish customer adoption, authenticate message authors or authorize payment. The parser supports a narrow English, one-item purchasing format. Independent customer or holdout evaluation remains outstanding.
+The final local gate passed 28 domain tests and 16 Playwright tests, including a 15-case authored comparison matrix. Production is live at https://accord-preview.vercel.app; Chromium verified Home, Demo's interactive OpenUI action with zero API calls, and mobile intake without horizontal overflow. The protected latest preview is SSO-gated at https://accord-preview-a8uir9vnr-delealufejoel-4184s-projects.vercel.app. The synthetic Monid extraction was run with OCR off and cost $0.002 per call ($0.004 cumulative). All production API credentials and enabling flags are absent. See `docs/evaluation.md` and `docs/progress.json` for evidence and exact resource records.
+
+The comparison authority supports a narrow one-item purchase workflow. The independently authored PO-901 synthetic case found the supported NGN 33,000 difference (NGN 15,000 discount plus NGN 18,000 delivery) between NGN 285,000 accepted and NGN 318,000 invoiced; invoice-only review could not establish the accepted terms. This is a deterministic synthetic finding, not savings or customer validation. English, French and Nigerian Pidgin Whisper trials failed to preserve agreement facts; local audio playback and manual transcript fallback are provided instead. No customer trial, physical camera test, or external security audit is claimed.
 
 ## Owner completion before submission
 
-- Add the verified repository URL and a protected preview URL if one is deployed and tested.
-- Record the walkthrough in `docs/judge-script.md` and add its actual video URL.
-- Prepare the required social post tagging OpenUI and submit it only with owner authorization.
+- Repository: https://github.com/ometere123/accord (branch `work`).
+- Public no-spend demo: https://accord-preview.vercel.app. The three-minute walkthrough is in `docs/judge-script.md`; no video was recorded.
+- Prepare the required social post tagging OpenUI and submit the entry only with owner authorization.
 - Review the final competition rules, branding and award selection before submitting.

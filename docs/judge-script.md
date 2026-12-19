@@ -12,6 +12,6 @@
 
 **2:20–2:40 — Sponsor evidence and privacy.** Expand Demo's public synthetic PDF extraction details. Show the recorded Monid OCR-off result ($0.002) and explain that live extraction is unavailable in the production no-spend demo; private documents are never made public for Monid. The Tesseract worker, PDF.js worker and English model are self-hosted. Audio model testing is documented as a failed quality gate, so no unreliable transcript is shipped.
 
-**2:40–3:00 — Limits and evidence.** Show `docs/evaluation.md` and `docs/audio-evaluation.md`: 28 domain cases, existing browser matrix, independent PO-901 oracle, real OCR/off Monid run records, local Whisper failure results, and no customer or savings claims. State cumulative API use: 13/20 Gemini requests and $0.004/$0.05 Monid; the latest audio trial made zero Gemini/Monid calls. Finish with the production URL only after the deployment has been verified.
+**2:40–3:00 — Limits and evidence.** Show `docs/evaluation.md` and `docs/audio-evaluation.md`: 28 domain tests, 16 browser tests including the 15-case matrix, independent PO-901 oracle, real OCR-off Monid run records, local Whisper failure results, and no customer or savings claims. State cumulative API use: 13/20 Gemini requests and $0.004/$0.05 Monid; the audio trial made zero Gemini/Monid calls. Finish at https://accord-preview.vercel.app.
 
 This is a script, not a recorded video. Do not submit the entry or publish a social post without authorization.
