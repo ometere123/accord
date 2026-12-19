@@ -33,3 +33,8 @@ Review the evidence and submission materials, then verify the official Burn The 
 - Recorded budgets remain development Gemini 17/20 attempts, production Demo 5/50 lifetime (daily count is historical), and Monid $0.004/$0.05. No provider requests were made during this continuation.
 - No authoritative Burn The Chat event page or deadline has been identified; the owner was asked for its URL. Do not submit until requirements are confirmed and submission is authorized. Minimized business facts are not assumed safe to send to Google Free Tier. Monid remains limited to the historical public example.
 - All 16 Playwright tests also passed at 390 × 844 in the isolated copy with providers disabled.
+
+## Production clarity release
+
+- Production deployment `dpl_2R7G1mFY1DS9GuZR5X2mfJFnmyj8` is READY from `c0347ad29649a36ff0596aded205b374f788e359`. Public `/` and `/demo` returned 200 in Chromium at 1440px and 390px, without authentication or horizontal overflow; the saved OpenUI discount action selected evidence at both widths. Provider API calls were blocked during this check. Screenshots: `evidence/production-clarity-{1440,390}-{home,demo}.png`.
+- Official event rules, eligibility, submission fields, deadline and submission status remain unverified; requested the organizer URL from the owner. No submission or social post was made. Further live testing, production error monitoring and a full production end-to-end regression remain outstanding.

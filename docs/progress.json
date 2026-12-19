@@ -18,7 +18,7 @@
     "screenshots": "PASS_DESKTOP_1440_MOBILE_390",
     "production_environment": "GEMINI_UPSTASH_SERVER_SIDE; SYNTHETIC_DEMO_ONLY; PRIVATE_REVIEW_MONID_OFF",
     "production_protection": "SSO_PREVIEW_ONLY",
-    "production_deployment": "READY dpl_E5fgujFs5jgReBkfRRbLrMyJMt5o commit 62d1b29",
+    "production_deployment": "READY dpl_2R7G1mFY1DS9GuZR5X2mfJFnmyj8 commit c0347ad",
     "production_verification": "PASS_HOME_DEMO_TWO_LIVE_SYNTHETIC_COMPOSITIONS_VALIDATED_ACTIONS_CACHE_REPLAY",
     "preview_browser_verification": "PASS_UNAUTHENTICATED_REDIRECT_TO_VERCEL_SSO_LOGIN",
     "multilingual_written_evaluation": "PASS_7_AUTHORED_CASES_LIMITED_PHRASE_NORMALIZATION_NO_GENERAL_ACCURACY_CLAIM",
@@ -339,6 +339,12 @@
       "status": "PASS",
       "mode": "local mocked/disabled providers",
       "result": "All 16 Playwright tests passed at mobile viewport; no live provider requests."
+    },
+    {
+      "command": "Public production Chromium smoke at 1440 and 390 pixels",
+      "status": "PASS_BOUNDED",
+      "mode": "public deployment; provider API routes blocked",
+      "result": "Deployment dpl_2R7G1mFY1DS9GuZR5X2mfJFnmyj8 READY at c0347ad. / and /demo HTTP 200; no horizontal overflow; recorded OpenUI discount action selected evidence at both widths. Screenshots evidence/production-clarity-*.png. Full production workflow and live generation not repeated."
     }
   ],
   "blockers": [
@@ -347,7 +353,7 @@
     "Automated speech transcription is not shipped. The three synthetic Gemini audio outputs had raw WER 33.3%, 48.6%, and 31.0%, and French omitted buyer attribution; Google Free Tier terms prohibit confidential or personal data."
   ],
   "last_safe_revision": "26dae56 (production source remains 62d1b29)",
-  "next_action": "Complete focused regression check; verify event rules and deadline from the organizer, review production deployment and screenshots, then seek authorization before submission.",
+  "next_action": "Obtain official organizer URL and verify deadline, eligibility, submission fields and status; complete production workflow verification and request authorization before submitting.",
   "resource_usage": {
     "gemini_inference_requests": 17,
     "gemini_limit": 20,

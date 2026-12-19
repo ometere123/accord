@@ -6,7 +6,11 @@ Accord is public at https://accord-preview.vercel.app. Recorded synthetic exampl
 
 Vercel project: `accord-preview` (`prj_hGDXkGO1GvZsQjp1TkMfveHPv1wK`). Production Gemini and Upstash credentials were configured server-side without decrypting or exposing values. Production flags: `ACCORD_DEMO_GENERATION_ENABLED=true`, `ACCORD_LIVE_ENABLED=false`, `ACCORD_GEMINI_PRIVATE_DATA_ALLOWED=false`, `ACCORD_MONID_ENABLED=false`, `ACCORD_UI_PROVIDER=gemini`. Provider attempt caps: 3 per signed visitor/day, 20 global/day, 50 cumulative. Preview remains SSO-protected; production serves the public product.
 
-## Deployed release and verification
+## Current clarity release
+
+Deployment `dpl_2R7G1mFY1DS9GuZR5X2mfJFnmyj8` is READY from commit `c0347ad`. Public `/` and `/demo` returned 200 in Chromium at desktop and 390px widths; no horizontal overflow was observed, and the recorded OpenUI discount action selected evidence at both sizes. Provider API calls were blocked for this smoke test. See `evidence/production-clarity-*.png`. This smoke check did not repeat the complete production workflow or live generation.
+
+## Earlier deployed release and verification
 
 - Deployment `dpl_E5fgujFs5jgReBkfRRbLrMyJMt5o`, commit `62d1b29f727632be5fa7ed474165ac4d39f442b5`, target Production, state READY.
 - Public `/` and `/demo` returned HTTP 200. Installed Chromium exercised two distinct fixed-synthetic live OpenUI compositions. The original invoice case's supported discount action selected a locally validated finding; the supplier-only delivery proposal case opened cited evidence and preserved unresolved status.
