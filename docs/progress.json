@@ -25,7 +25,7 @@
     "audio_gemini_transcribe": "3_SYNTHETIC_HTTP_200_WER_33_3_48_6_31_0; CONFIDENTIAL_REAL_AUDIO_BLOCKED_BY_FREE_TIER_TERMS",
     "production_redis_guard": "LIVE_RESERVATION_AND_CACHE_REPLAY_VERIFIED; SATURATION_CONCURRENCY_NOT_TESTED",
     "production_screenshots": "evidence/production-live-openui-desktop.png; unaccepted.png; mobile.png",
-    "hackathon_submission": "MATERIALS_PREPARED_OFFICIAL_DEADLINE_AND_SUBMISSION_STATUS_UNVERIFIED_NOT_SUBMITTED"
+    "hackathon_submission": "FIELDS_AND_SOCIAL_DRAFT_PREPARED_VIDEO_AND_OWNER_AUTHORIZATION_PENDING"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -351,6 +351,30 @@
       "status": "PASS_BOUNDED",
       "mode": "Chromium, all provider API routes blocked",
       "result": "At 1440 and 390px verified original invoice, evidence inspection, selection, correction draft, unresolved supplier change and corrected invoice; no live provider calls. Expanded production error-state checks remain open."
+    },
+    {
+      "command": "Production safe error-state checks",
+      "status": "PASS_BOUNDED",
+      "mode": "fictional/empty requests; no provider or Redis reservation",
+      "result": "POST /api/review and /api/monid/sample returned disabled 503; unsigned /api/demo-review returned 401. Simulated 503 session failure displayed recovery error while saved OpenUI action remained usable and no demo request was sent. Node direct fetch was blocked by outbound proxy; curl succeeded. Provider failures, guard saturation and concurrency were not injected in production."
+    },
+    {
+      "command": "Organizer rules and submission form inspection",
+      "status": "PASS",
+      "mode": "official public pages and client form source, accessed 2026-12-19",
+      "result": "Application track; deadline Dec 20 2026 23:59 PT / Dec 21 08:59 WAT; owner identity, one-line description, repository, YouTube/Loom demo and public tagged post required. Form says 30\u2013400 characters for one line. See docs/submission-package.md. Account-specific entry status unverified."
+    },
+    {
+      "command": "Create and inspect 1080p hackathon demonstration",
+      "status": "PASS_WITH_AUDIO_REVIEW_LIMIT",
+      "mode": "recorded production app; API requests blocked; fictional records",
+      "result": "59.84-second H.264/AAC 1920x1080 MP4; original CSS perspective animation, public app recording, saved OpenUI marked as prior live generation, locally synthesized narration and original procedural music. Video frames, captions, timing, stream metadata and full decode inspected; the environment cannot subjectively audition audio, so owner listening review remains required. Editable package, SRT and thumbnail in /workspace/scratch/accord-launch and /workspace/scratch/accord-video-editable.zip. No upload."
+    },
+    {
+      "command": "Public repository visibility and targeted credential scan",
+      "status": "PASS_BOUNDED",
+      "mode": "GitHub metadata and pattern scan of tracked files and historical added lines",
+      "result": "Repository public; default branch work. No common credential-pattern matches found in scanned files or added-line history; not a comprehensive secret or private-information audit. Setup guidance updated."
     }
   ],
   "blockers": [
@@ -359,7 +383,7 @@
     "Automated speech transcription is not shipped. The three synthetic Gemini audio outputs had raw WER 33.3%, 48.6%, and 31.0%, and French omitted buyer attribution; Google Free Tier terms prohibit confidential or personal data."
   ],
   "last_safe_revision": "26dae56 (production source remains 62d1b29)",
-  "next_action": "Obtain official organizer URL and verify deadline, eligibility, submission fields and status; complete remaining production error-state checks and request authorization before submitting.",
+  "next_action": "Owner reviews video including audio, uploads it to YouTube/Loom, verifies identity, authorizes and publishes required tagged post, and authorizes submission; confirm organizer acceptance.",
   "resource_usage": {
     "gemini_inference_requests": 17,
     "gemini_limit": 20,

@@ -37,6 +37,15 @@ Imported text remains editable. Confirm it before comparison. Accord requires ex
 scripts/check.sh
 ```
 
+Install the browser with `npx playwright install chromium`; see the [Playwright system-dependency guidance](https://playwright.dev/docs/browsers#install-system-dependencies) if Chromium cannot launch. Run checks in an isolated copy when preserving historical screenshots: the browser suite writes `evidence/evolution-desktop.png` and `evidence/evolution-mobile.png`. For a no-provider run, use the following command in that copy:
+
+```bash
+env -u GEMINI_API_KEY -u THESYS_API_KEY -u MONID_API_KEY \
+  -u UPSTASH_REDIS_REST_URL -u UPSTASH_REDIS_REST_TOKEN \
+  CI=1 ACCORD_LIVE_ENABLED=false ACCORD_MONID_ENABLED=false \
+  ACCORD_DEMO_GENERATION_ENABLED=false bash scripts/check.sh
+```
+
 The gate runs TypeScript, ESLint, deterministic-domain tests, Playwright browser scenarios (including local OCR, navigation, mobile width, local audio recording/playback and recorded-demo actions), then a production build. Provider calls are mocked in routine browser tests. Synthetic OCR fixtures are in `fixtures/`; the independently authored PO-901 oracle is `tests/independent-oracle.json`.
 
 ## Safety and limits

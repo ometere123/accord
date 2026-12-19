@@ -1,3 +1,17 @@
+# Approximately one-minute demo script
+
+The prepared 60-second 1080p recording shows the public application using only fictional examples, with synthesized narration, an original synthesized music bed and on-screen captions; review it before uploading. The generated OpenUI layout shown is a saved response from an earlier live Gemini run, not a live request in the recording.
+
+1. **0:00–0:07:** Accord helps a business check supplier agreements against invoices before payment.
+2. **0:07–0:23:** Open the fictional example. A saved OpenUI review presents interactive controls; selecting a discount updates the review, while deterministic code controls the calculation.
+3. **0:23–0:40:** Load the example into New Review and inspect the original evidence in Findings. In the public release private-record comparison stays local.
+4. **0:40–0:46:** Select a finding and create a correction draft. Accord does not send it or make a payment.
+5. **0:46–1:00:** Show that a supplier-only change stays unresolved and a corrected invoice can be rechecked. The saved demo makes no provider request; live generation is optional and limited to fixed fictional samples.
+
+The running recording can vary by a few seconds with page load. It makes no claim of customer savings, automatic transcription, or a live Monid extraction. The owner must upload a reviewed video to YouTube or Loom and provide the link; publishing is not authorized yet.
+
+---
+
 # Three-minute judge walkthrough
 
 **0:00–0:20 — The job.** Open Home. Say: “Accord checks the supplier conversation we accepted against the invoice we are about to pay. It does not pay or contact the supplier.” Show the NGN 285,000 / NGN 318,000 synthetic PO-901 example in the hero.
