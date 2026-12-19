@@ -1,14 +1,14 @@
 {
   "goal": "Accord product evolution and production release",
-  "status": "MULTILINGUAL_WRITTEN_EVALUATED_AUDIO_SYNTHETIC_TESTED_PRIVATE_TRANSCRIPTION_DISABLED",
+  "status": "PRODUCTION_LIVE_SYNTHETIC_OPENUI_VERIFIED_MULTILINGUAL_WRITTEN_EVALUATED_AUDIO_NOT_SHIPPED",
   "milestones": {
     "preflight": "DONE",
     "core": "DONE",
     "openui": "LIVE_VERIFIED_DIRECT_GEMINI",
     "recovery": "DONE",
     "monid_optional": "LIVE_VERIFIED_IN_APP",
-    "verification": "PASS_FINAL_GATE_28_DOMAIN_16_PLAYWRIGHT_TYPECHECK_LINT_BUILD",
-    "submission": "PREPARED_NOT_SUBMITTED",
+    "verification": "PASS_FINAL_GATE_38_VITEST_16_PLAYWRIGHT_TYPECHECK_LINT_BUILD",
+    "submission": "MATERIALS_READY_OFFICIAL_RULES_UNVERIFIED_NOT_SUBMITTED",
     "spending_controls": "IMPLEMENTED_AND_LIVE_REDIS_VALIDATED",
     "vercel_project": "CREATED_SSO_PROTECTED",
     "preview_deployment": "READY_SSO_PROTECTED dpl_7nFG6SsTVUdvKRpYnRgztE9HZuGC",
@@ -16,13 +16,16 @@
     "audio_evaluation": "DONE_LOCAL_WHISPER_QUALITY_REJECTED_MANUAL_FALLBACK_VERIFIED",
     "product_evolution": "DONE_TWO_TASK_INTAKE_LOCAL_OCR_PDF_AUDIO_FALLBACK_DEMO",
     "screenshots": "PASS_DESKTOP_1440_MOBILE_390",
-    "production_environment": "NO_PROVIDER_SECRETS_IN_PRODUCTION; PREVIEW_SECRETS_ONLY",
+    "production_environment": "GEMINI_UPSTASH_SERVER_SIDE; SYNTHETIC_DEMO_ONLY; PRIVATE_REVIEW_MONID_OFF",
     "production_protection": "SSO_PREVIEW_ONLY",
-    "production_deployment": "READY dpl_ACYGBf2DrrNen4DNpttSxpd8u3oW",
-    "production_verification": "PASS_PLAYWRIGHT_PUBLIC_HOME_DEMO_ACTION_MOBILE_AND_NO_SPEND_DEMO",
+    "production_deployment": "READY dpl_E5fgujFs5jgReBkfRRbLrMyJMt5o commit 62d1b29",
+    "production_verification": "PASS_HOME_DEMO_TWO_LIVE_SYNTHETIC_COMPOSITIONS_VALIDATED_ACTIONS_CACHE_REPLAY",
     "preview_browser_verification": "PASS_UNAUTHENTICATED_REDIRECT_TO_VERCEL_SSO_LOGIN",
     "multilingual_written_evaluation": "PASS_7_AUTHORED_CASES_LIMITED_PHRASE_NORMALIZATION_NO_GENERAL_ACCURACY_CLAIM",
-    "audio_gemini_transcribe": "3_SYNTHETIC_HTTP_200_WER_33_3_48_6_31_0; CONFIDENTIAL_REAL_AUDIO_BLOCKED_BY_FREE_TIER_TERMS"
+    "audio_gemini_transcribe": "3_SYNTHETIC_HTTP_200_WER_33_3_48_6_31_0; CONFIDENTIAL_REAL_AUDIO_BLOCKED_BY_FREE_TIER_TERMS",
+    "production_redis_guard": "LIVE_RESERVATION_AND_CACHE_REPLAY_VERIFIED; SATURATION_CONCURRENCY_NOT_TESTED",
+    "production_screenshots": "evidence/production-live-openui-desktop.png; unaccepted.png; mobile.png",
+    "hackathon_submission": "MATERIALS_PREPARED_OFFICIAL_DEADLINE_AND_SUBMISSION_STATUS_UNVERIFIED_NOT_SUBMITTED"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -306,14 +309,27 @@
       "status": "PASS_LIMITED_SYNTHETIC_ONLY",
       "mode": "gemini-transcribe-1; fixed eSpeak fixture WAVs; no automatic retries",
       "result": "Three HTTP 200 outputs; raw WER 33.3%, 48.6%, 31.0%. Buyer attribution omitted in French. No end-to-end discrepancy or false-positive score. 3 successful requests, one prior no-HTTP client attempt conservatively counted. $0 Free Tier; token usage not retained."
+    },
+    {
+      "command": "Production synthetic-only Gemini OpenUI generation and Redis guard via installed Chromium",
+      "status": "PASS_BOUNDED_LIVE_SYNTHETIC",
+      "mode": "Public Vercel production; fixed fictional cases; explicit consent; Free Tier; no private evidence",
+      "result": "Production dpl_E5fgujFs5jgReBkfRRbLrMyJMt5o (commit 62d1b29) served / and /demo HTTP 200. Two distinct fixed cases completed live OpenUI streams and validated actions (supported finding selection and unresolved delivery evidence inspection). Same signed visitor replay returned x-accord-cache: hit. Across five provider attempts including two earlier incomplete browser attempts counted conservatively: 5/50 lifetime, 5/20 daily maximum; per visitor stayed <=2/3. No provider token logs retained. Screenshots: evidence/production-live-openui-desktop.png, evidence/production-live-openui-unaccepted.png, evidence/production-live-openui-mobile.png."
+    },
+    {
+      "command": "scripts/check.sh final documentation and scratch-ignore gate",
+      "status": "PASS",
+      "mode": "local mocked provider paths; installed Playwright/Chromium; no live provider calls",
+      "result": "TypeScript, ESLint, 38 Vitest tests, 16 Playwright tests, and Next production build passed. Initial lint identified only temporary scripts in Git-ignored work/; ESLint now excludes that scratch directory. No application behavior or test coverage was changed."
     }
   ],
   "blockers": [
-    "After production deployment, verify the two fixed-synthetic live OpenUI compositions, validated actions, and same-user cache replay from installed Chromium. Browser runtime access has previously been unreliable; if no supported path works, leave records as pending and do not claim live production verification.",
-    "Redis-backed provider reservation changes are implemented and prior Redis functionality was verified, but the new production-specific reservation path still needs an actual production request/replay check. Any Redis failure is fail-closed before Gemini."
+    "Production guard behavior has been exercised with live synthetic generation and same-visitor cache replay. Production cap saturation, concurrent unique reservations, and failure-injection were not stress-tested; local direct Upstash networking was unavailable, so these remain verification limits.",
+    "Official Burn The Chat current deadline, eligibility, submission fields, destination, and whether final submission requires owner action have not been verified from an authoritative event source. Entry remains unsubmitted.",
+    "Automated speech transcription is not shipped. The three synthetic Gemini audio outputs had raw WER 33.3%, 48.6%, and 31.0%, and French omitted buyer attribution; Google Free Tier terms prohibit confidential or personal data."
   ],
-  "last_safe_revision": "22e92ad79f4f3d40c3b8ceb9b1ccbf0341ae5373",
-  "next_action": "Commit and push branch work, deploy the synthetic-only live OpenUI Demo to the existing Vercel production project, verify with installed Chromium, and record live generation, guard/cache replay and screenshot evidence. Private-evidence generation, Monid spending and automated transcription remain disabled.",
+  "last_safe_revision": "62d1b29f727632be5fa7ed474165ac4d39f442b5",
+  "next_action": "Review final evidence and submission materials; verify official Burn The Chat submission requirements/deadline and obtain owner authorization before submitting. Do not enable private-evidence Gemini, production Monid, paid routes, or social publication.",
   "resource_usage": {
     "gemini_inference_requests": 17,
     "gemini_limit": 20,
@@ -340,13 +356,21 @@
     "gemini_audio_uploads_synthetic": 3,
     "gemini_failed_no_http_response_attempts": 1,
     "post_checkpoint_gemini_http_200_requests": 3,
-    "production_gemini_attempts": 0,
+    "production_gemini_attempts": 5,
     "prior_development_gemini_attempts": 13,
     "gemini_audio_model_successful_requests": 3,
     "local_whisper_inferences": 3,
     "development_gemini_remaining": 3,
     "post_checkpoint_gemini_audio_transcription_requests": 3,
     "post_checkpoint_gemini_audio_uploads_synthetic": 3,
-    "post_checkpoint_gemini_no_http_attempts": 1
+    "post_checkpoint_gemini_no_http_attempts": 1,
+    "production_daily_global_cap": 20,
+    "production_cumulative_cap": 50,
+    "production_per_visitor_daily_cap": 3,
+    "production_attempts_counted_conservatively": 5,
+    "production_distinct_completed_compositions": 2,
+    "production_same_visitor_cache_hit": true,
+    "production_tokens_retained": 0,
+    "production_tokens_usage_known": false
   }
 }

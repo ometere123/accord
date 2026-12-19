@@ -15,3 +15,8 @@
 **2:40–3:00 — Limits and evidence.** Show `docs/evaluation.md`, `docs/multilingual-evaluation.md`, and `docs/audio-evaluation.md`: 38 domain tests, 16 browser tests, the 15-case oracle matrix, historical OCR-off Monid records, and three synthetic Gemini Transcribe results (WER 31.0–48.6%; French speaker attribution omitted). Explain actual supplier audio stays local because Free Tier terms prohibit confidential/personal material. State cumulative development Gemini use: 17/20 attempts; historical Monid spend $0.004/$0.05; no customer or savings claims. Finish at https://accord-preview.vercel.app.
 
 This is a script, not a recorded video. Do not submit the entry or publish a social post without authorization.
+
+
+## Production live proof
+
+The public live option is limited to two fixed fictional cases. Two distinct Gemini-generated OpenUI layouts and their evidence-bound actions were verified in Chromium; replay of an identical case in the same signed session hit the cache. See `docs/deployment.md` and the `evidence/production-live-openui-*.png` screenshots. The recorded demo remains available without provider calls. Do not use private supplier records in live generation.
