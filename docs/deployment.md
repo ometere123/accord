@@ -10,6 +10,15 @@ The connected Vercel project is `accord-preview` (`prj_hGDXkGO1GvZsQjp1TkMfveHPv
 
 Run `scripts/check.sh`: typecheck, ESLint, Vitest, Playwright with local Chromium, and Next production build. Browser tests cover the authored matrix, accepted/unaccepted changes, corrected and matching invoices, stale draft invalidation, navigation, mobile no-overflow, locally processed screenshot/photo/PDF, manual audio fallback, and replayed OpenUI actions. Do not use live provider paths during release checks. Run public production checks on `/` and `/demo`, and verify provider APIs fail closed without making external calls. Desktop and 390px mobile screenshots are in `evidence/`.
 
+## Deployed release
+
+- Public production URL: https://accord-preview.vercel.app
+- Deployment: `dpl_ACYGBf2DrrNen4DNpttSxpd8u3oW`, commit `22e92ad79f4f3d40c3b8ceb9b1ccbf0341ae5373`, target `production`, state `READY`.
+- Protected preview remains SSO-protected; project protection now scopes SSO to Preview.
+- Production browser verification: Home HTTP 200, public Demo rendered and its validated discount action worked with zero API requests, mobile intake at 390px had no horizontal overflow. See `evidence/production-desktop.png`, `evidence/production-demo.png`, and `evidence/production-mobile.png`.
+- Vercel environment inventory was read with decryption disabled. Every Gemini, Gateway, Monid and Upstash secret and related live flag targets Preview only. Production has no provider secrets or enabling flags. Handler code returns 503 when production live flags are not true.
+- A direct browser POST probe from this environment failed before HTTP response with `ECONNREFUSED`; no API status is claimed. The probe made no provider request. No production secrets/flags are present.
+
 The user authorized the production release. Keep SSO protection scoped to Preview and leave all API credentials in Preview. If project-level SSO changes cannot be scoped safely, keep production protected and report that limitation rather than opening a protected preview.
 
 ## Rollback

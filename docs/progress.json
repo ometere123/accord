@@ -1,6 +1,6 @@
 {
   "goal": "Accord product evolution and production release",
-  "status": "READY_FOR_PRODUCTION_DEPLOYMENT",
+  "status": "PRODUCTION_RELEASE_VERIFIED_WITH_AUDIO_ASR_LIMITATION",
   "milestones": {
     "preflight": "DONE",
     "core": "DONE",
@@ -8,7 +8,7 @@
     "recovery": "DONE",
     "monid_optional": "LIVE_VERIFIED_IN_APP",
     "verification": "PASS_FINAL_GATE_28_DOMAIN_16_PLAYWRIGHT_TYPECHECK_LINT_BUILD",
-    "submission": "PREPARED_NOT_PUBLISHED",
+    "submission": "PREPARED_NOT_SUBMITTED",
     "spending_controls": "IMPLEMENTED_AND_LIVE_REDIS_VALIDATED",
     "vercel_project": "CREATED_SSO_PROTECTED",
     "preview_deployment": "READY_PROTECTED_STAGING",
@@ -18,7 +18,8 @@
     "screenshots": "PASS_DESKTOP_1440_MOBILE_390",
     "production_environment": "NO_PROVIDER_SECRETS_IN_PRODUCTION; PREVIEW_SECRETS_ONLY",
     "production_protection": "SSO_PREVIEW_ONLY",
-    "production_deployment": "PENDING"
+    "production_deployment": "READY dpl_ACYGBf2DrrNen4DNpttSxpd8u3oW",
+    "production_verification": "PASS_PLAYWRIGHT_PUBLIC_HOME_DEMO_ACTION_MOBILE_AND_NO_SPEND_DEMO"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -248,14 +249,32 @@
       "status": "FAIL_SHIP_GATE (graceful fallback verified)",
       "mode": "local browser inference; no external API",
       "result": "English omitted material terms and misread currency; French hallucinated thousands of characters; Nigerian Pidgin omitted agreement facts and hallucinated. Three model inferences, 0 Gemini, $0 Monid. See docs/audio-evaluation.md and evidence/audio-whisper-evaluation.json."
+    },
+    {
+      "command": "Vercel production deployment",
+      "status": "PASS",
+      "mode": "connected Vercel Git deployment",
+      "result": "Deployment dpl_ACYGBf2DrrNen4DNpttSxpd8u3oW READY for commit 22e92ad79f4f3d40c3b8ceb9b1ccbf0341ae5373, production target. Public aliases: https://accord-preview.vercel.app and deployment-specific URL. SSO protection enabled for Preview only. All Gemini, Gateway, Monid and Upstash secrets/flags are Preview-only; production contains none."
+    },
+    {
+      "command": "Playwright against public production URL",
+      "status": "PASS",
+      "mode": "installed Chromium; live public pages and synthetic demo only",
+      "result": "Home HTTP 200; Demo rendered recorded OpenUI, validated discount selection, and made zero API calls; mobile intake at 390px had no horizontal overflow. Screenshots: evidence/production-desktop.png, production-demo.png, production-mobile.png."
+    },
+    {
+      "command": "POST production disabled provider API routes",
+      "status": "BLOCKED_OUTBOUND_NETWORK",
+      "mode": "Playwright from build environment",
+      "result": "POST attempt failed at TCP connect ECONNREFUSED before receiving an HTTP response; no status is claimed. Safety is configured fail-closed: production has no provider flags or credentials, and production route code returns 503 unless the corresponding flag is true. No Gemini/Monid request or cost occurred."
     }
   ],
   "blockers": [
     "Live Gemini and Monid routes intentionally remain disabled in the preview. Enable only after owner review; cumulative usage remains 13/20 requests and $0.004/$0.05 Monid.",
-    "Production deployment and live production browser verification remain pending after final passing local gate. Audio ASR quality gate failed; manual transcript fallback is available. No customer trial, physical camera-device test, social post or hackathon submission is claimed."
+    "Reliable automated transcription failed the synthetic quality gate; local audio upload/recording/playback with manual editable transcript remains available. Public production POST status could not be observed because the environment refused outbound POST connections; Production has no provider secrets/flags and both route handlers explicitly return 503 unless enabled."
   ],
-  "last_safe_revision": "pending-commit-after-final-gate",
-  "next_action": "Commit and push verified work; deploy explicit production target with Preview-only provider secrets and public production APIs disabled; verify public Home/Demo and disabled endpoints using Playwright, capture production screenshots and update release evidence.",
+  "last_safe_revision": "22e92ad79f4f3d40c3b8ceb9b1ccbf0341ae5373",
+  "next_action": "Owner review of public production demo and prepared judging materials. Do not submit the hackathon entry or post socially without authorization.",
   "resource_usage": {
     "gemini_inference_requests": 13,
     "gemini_limit": 20,
@@ -272,6 +291,8 @@
     "redis_only_validation": true,
     "audio_model_inferences": 3,
     "audio_uploads": 0,
-    "post_checkpoint_monid_spend_usd": 0
+    "post_checkpoint_monid_spend_usd": 0,
+    "production_api_post_attempts": 1,
+    "production_api_post_http_responses": 0
   }
 }

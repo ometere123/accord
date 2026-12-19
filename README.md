@@ -1,5 +1,7 @@
 # Accord
 
+**Public no-spend demo:** https://accord-preview.vercel.app · The public build uses synthetic evidence and recorded OpenUI layouts; Gemini and Monid routes are disabled.
+
 **Know what was agreed before you pay.** Accord helps a business check a supplier invoice against the terms accepted in a quotation or supplier conversation before payment.
 
 Accord calculates amounts and decides whether a term is supported. An assistant can arrange the review and offer evidence-bound actions, but it cannot change the comparison. Accord does not process payments, contact suppliers, authenticate chat participants, or connect to WhatsApp.
