@@ -1,25 +1,7 @@
-# Protected preview review
+# Demo behavior
 
-## Access
+`/demo` is public and no-spend in production. It offers five clearly fictional procurement scenarios and two previously saved assistant layouts from live Gemini verification. Accord evaluates every current scenario locally; the assistant actions inspect/select only issue IDs accepted by the current deterministic result. It never calls Gemini when the user changes or clicks a recorded scenario.
 
-Vercel project: `accord-preview`. The project is protected with Vercel Authentication for every deployment type.
+The public sample PDF and a prior successful Monid OCR-off extraction are shown separately with its actual $0.002 reported cost. Live Monid extraction is hidden in production and available only in local development after the user confirms a $0.002 maximum. It accepts the public sample PDF only; no private files can be passed to that endpoint. Production spending flags remain false.
 
-Protected staging URL: https://accord-preview-fzzqizcib-delealufejoel-4184s-projects.vercel.app/
-
-Deployment: `dpl_9KY1jVTTWsjZb9yCpe4wneUtvX1M`, state `READY`, target `staging`, built from local commit `b94611a`. A no-credentials HTTP check returned a redirect to Vercel SSO; an authenticated Vercel fetch returned HTTP 200 with the Accord title, headline and synthetic sample workspace. The browser-control runtime was unavailable in this session, so there is no deployed visual screenshot or claim of interactive browser verification. The screenshots below are from prior verified local live sessions.
-
-## Demo path
-
-1. Open Accord and load the labelled synthetic purchase.
-2. Inspect the original quote, messages and invoice. Confirm the deterministic NGN 380,000 difference and cited evidence.
-3. Load the accepted delivery amendment; the supported difference should become NGN 200,000 and the old draft should clear.
-4. Load the supplier-only amendment; Accord should hold the delivery issue unresolved and block a correction draft.
-5. Load the corrected invoice; the comparison should be clean.
-6. At a narrow viewport, confirm the workspace remains usable.
-7. Review existing live OpenUI and Monid evidence in `evidence/`; do not trigger another live inference during this preview walk-through.
-
-## Scope and safety
-
-Gemini generation, Monid extraction and Gateway calls remain disabled in the preview until required encrypted secrets and the durable Upstash Redis endpoint are configured. This prevents the deployed app from making unmetered external requests. Existing live integration evidence was collected locally on synthetic data: 13 Gemini requests and $0.004 Monid cumulative. No new live calls are included in this preview review.
-
-Screenshots from the already verified local live sessions: `evidence/gemini-browser-two-monetary.png`, `evidence/gemini-browser-unaccepted-final.png`, `evidence/gemini-browser-clean.png`, and `evidence/monid-live.png`. These show local runs, not the deployed preview.
+The Demo links a selected scenario into Review Intake so a judge can continue the regular workflow. Use synthetic data only. Audio is locally uploadable/recordable and playable, but must be transcribed manually.

@@ -1,80 +1,34 @@
-import {test,expect} from '@playwright/test';
-test('synthetic controls and revision invalidation',async({page})=>{
- await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider mocked unavailable"}'}));
- await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();
- await page.getByRole('button',{name:'Review this revision'}).click();
- await expect(page.getByText('NGN 380,000').first()).toBeVisible();
- await page.getByRole('button',{name:'Select issue'}).first().click();
- await page.getByRole('button',{name:'Create draft'}).click();
- await expect(page.getByText('Subject: Request to correct invoice',{exact:false})).toBeVisible();
- await page.getByRole('button',{name:'Accepted amendment',exact:true}).click();
- await expect(page.getByText('Subject: Request to correct invoice',{exact:false})).toHaveCount(0);
- await page.getByRole('button',{name:'Review this revision'}).click();
- await expect(page.getByText('NGN 200,000').first()).toBeVisible();
- await page.getByRole('button',{name:'Unaccepted amendment'}).click();
- await page.getByRole('button',{name:'Review this revision'}).click();
- await expect(page.getByText('Review required · no confirmed total claim')).toBeVisible();
- await page.getByRole('button',{name:'Corrected invoice'}).click();
- await page.getByRole('button',{name:'Review this revision'}).click();
- await expect(page.getByText('Ready for review · no difference')).toBeVisible();
+import {test,expect,type Page} from '@playwright/test';
+const labels={original:'Original invoice · ₦380,000',accepted:'Accepted change · ₦200,000',unaccepted:'Supplier-only change · unresolved',corrected:'Corrected invoice · clear',matched:'Recheck revised invoice · clear'} as const;
+async function nav(page:Page,label:string){const link=page.getByRole('link',{name:label,exact:true});if(!await link.isVisible())await page.getByRole('button',{name:/navigation/}).click();await link.click()}
+async function results(page:Page){await nav(page,'Review Results')}
+async function intake(page:Page){await nav(page,'Review Intake')}
+async function review(page:Page){await page.getByRole('button',{name:'Review this invoice'}).click();await results(page)}
+async function useExample(page:Page,name:keyof typeof labels){if(!page.url().endsWith('/demo'))await nav(page,'Demo');await page.getByRole('button',{name:labels[name],exact:true}).click();await page.getByRole('button',{name:'Use this example in Review Intake'}).click()}
+const unavailable='{"error":"Provider mocked unavailable"}';
+
+test('fictional scenarios and revision invalidation',async({page})=>{
+ await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:unavailable}));await page.goto('/demo');await useExample(page,'original');await review(page);
+ await expect(page.getByText('NGN 380,000').first()).toBeVisible();await page.getByRole('button',{name:'Select for message'}).first().click();await nav(page,'Resolution');await page.getByRole('button',{name:'Create draft message'}).click();await expect(page.getByText(/Subject: Request to correct invoice/)).toBeVisible();
+ await intake(page);await useExample(page,'accepted');await nav(page,'Resolution');await expect(page.getByText(/No current review/)).toBeVisible();await intake(page);await review(page);await expect(page.getByText('NGN 200,000').first()).toBeVisible();
+ await intake(page);await useExample(page,'unaccepted');await review(page);await expect(page.getByText('Some terms still need checking. No difference is confirmed.')).toBeVisible();
+ await intake(page);await useExample(page,'corrected');await review(page);await expect(page.getByText('Ready for review · no difference')).toBeVisible();
+ await intake(page);await useExample(page,'matched');await review(page);await expect(page.getByText('Ready for review · no difference')).toBeVisible();
 });
 
-test('mobile workspace has no horizontal overflow',async({page})=>{await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider mocked unavailable"}'}));await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();await page.getByRole('button',{name:'Review this revision'}).click();await expect(page.getByText('NGN 380,000').first()).toBeVisible();const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));expect(dims.scroll).toBeLessThanOrEqual(dims.viewport)});
+test('mobile intake and results do not overflow',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/demo');await useExample(page,'original');await review(page);await expect(page.getByText('NGN 380,000').first()).toBeVisible();const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));expect(dims.scroll).toBeLessThanOrEqual(dims.viewport)});
 
-test('late generated response cannot restore an older revision',async({page})=>{
- await page.addInitScript(()=>{const original=window.fetch.bind(window);window.fetch=(input,init)=>original(input,init?{...init,signal:undefined}:undefined)});
- let requests=0;
- await page.route('**/api/review',async route=>{
-  requests++;
-  if(requests===1){await new Promise(resolve=>setTimeout(resolve,500));await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([PriceBreakdown("discount", @ToAssistant("select:discount"))])'}).catch(()=>{});return}
-  await new Promise(resolve=>setTimeout(resolve,1200));
-  await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([ReviewSummary("current-review", 2)])'});
- });
- await page.goto('/');
- await page.getByRole('button',{name:'Load original sample'}).click();
- await page.getByRole('button',{name:'Review this revision'}).click();
- await page.getByRole('button',{name:'Accepted amendment',exact:true}).click();
- await page.getByRole('button',{name:'Review this revision'}).click();
- await page.waitForTimeout(700);
- await expect(page.getByRole('button',{name:/Select Discount/})).toHaveCount(0);
- await expect(page.getByText('Verified review summary')).toBeVisible();
+test('late generation cannot restore an older revision across navigation',async({page})=>{
+ let requests=0;await page.route('**/api/review',async route=>{const revision=++requests;if(revision===1){await new Promise(resolve=>setTimeout(resolve,500));await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([PriceBreakdown("discount", @ToAssistant("select:discount"))])'}).catch(()=>{});return}await new Promise(resolve=>setTimeout(resolve,1200));await route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([ReviewSummary("current-review", 2)])'})});
+ await page.goto('/demo');await useExample(page,'original');await page.getByLabel(/Send this text to the AI assistant/).check();await page.getByRole('button',{name:'Review this invoice'}).click();await results(page);
+ await page.waitForTimeout(100);await intake(page);await useExample(page,'accepted');await page.getByLabel(/Send this text to the AI assistant/).check();await page.getByRole('button',{name:'Review this invoice'}).click();await results(page);
+ await expect(page.getByText('Verified review summary')).toBeVisible({timeout:10000});await expect(page.getByRole('button',{name:/Select Discount/})).toHaveCount(0);
 });
 
-test('rendered OpenUI action resolves a current supported issue',async({page})=>{
- await page.route('**/api/review',route=>route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([PriceBreakdown("discount", @ToAssistant("select:discount"))])'}));
- await page.goto('/');
- await page.getByRole('button',{name:'Load original sample'}).click();
- await page.getByRole('button',{name:'Review this revision'}).click();
- await page.getByRole('button',{name:/Select Discount/}).click();
- await expect(page.getByText('1 selected supported issues.')).toBeVisible();
- await expect(page.getByRole('button',{name:'Create draft'})).toBeEnabled();
-});
+test('rendered OpenUI action selects a current supported issue',async({page})=>{await page.route('**/api/review',route=>route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([PriceBreakdown("discount", @ToAssistant("select:discount"))])'}));await page.goto('/demo');await useExample(page,'original');await page.getByLabel(/Send this text to the AI assistant/).check();await page.getByRole('button',{name:'Review this invoice'}).click();await results(page);await page.getByRole('button',{name:/Select Discount/}).click();await expect(page.getByRole('button',{name:'Selected ✓'})).toBeVisible();await nav(page,'Resolution');await expect(page.getByRole('button',{name:'Create draft message'})).toBeEnabled()});
 
-test('custom one-item purchase reaches verified review',async({page})=>{
- await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider unavailable"}'}));
- await page.goto('/');
- await page.getByLabel('Quote').fill('Supplier: Oak Ltd\nPurchase: PO-125 | Currency: NGN\n[Q1] 10 desks at NGN 50,000 each');
- await page.getByLabel('Conversation').fill('PO-125\n[S1] Supplier: 10 desks at NGN 50,000, 10% off, delivery free, tax zero, 6-month warranty.\n[B1] Buyer: Confirmed for PO-125: 10 desks at NGN 50,000 each, 10% discount, free delivery, 6-month warranty.');
- await page.getByLabel('Invoice').fill('Issuer: Oak Ltd\nPurchase: PO-125 | Currency: NGN\n[Z1] 10 desks at NGN 50,000 = NGN 500,000\n[Z2] Discount NGN 0\n[Z3] Delivery NGN 0\n[Z4] Tax NGN 0\n[Z5] TOTAL DUE NGN 500,000\n[Z6] Warranty 6 months');
- await page.getByRole('button',{name:'Review this revision'}).click();
- await expect(page.getByText('NGN 50,000').first()).toBeVisible();
- await page.getByRole('button',{name:'Select issue'}).click();
- await page.getByRole('button',{name:'Create draft'}).click();
- await expect(page.getByText('Subject: Request to correct invoice for PO-125',{exact:false})).toBeVisible();
-});
+test('custom one-item purchase reaches a verified comparison',async({page})=>{await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider unavailable"}'}));await page.goto('/intake');await page.getByText('Upload a chat export, screenshot or voice note').click();await page.getByText('Add a quotation (optional)').click();await page.getByRole('textbox',{name:'Quote'}).fill('Supplier: Oak Ltd\nPurchase: PO-125 | Currency: NGN\n[Q1] 10 desks at NGN 50,000 each');await page.getByRole('textbox',{name:'Conversation'}).fill('PO-125\n[S1] Supplier: 10 desks at NGN 50,000, 10% off, delivery free, tax zero, 6-month warranty.\n[B1] Buyer: Confirmed for PO-125: 10 desks at NGN 50,000 each, 10% discount, free delivery, 6-month warranty.');await page.getByRole('textbox',{name:'Invoice'}).fill('Issuer: Oak Ltd\nPurchase: PO-125 | Currency: NGN\n[Z1] 10 desks at NGN 50,000 = NGN 500,000\n[Z2] Discount NGN 0\n[Z3] Delivery NGN 0\n[Z4] Tax NGN 0\n[Z5] TOTAL DUE NGN 500,000\n[Z6] Warranty 6 months');await page.getByLabel(/I have checked the conversation and invoice/).check();await review(page);await expect(page.getByText('NGN 50,000').first()).toBeVisible();await page.getByRole('button',{name:'Select for message'}).click();await nav(page,'Resolution');await page.getByRole('button',{name:'Create draft message'}).click();await expect(page.getByText(/Subject: Request to correct invoice for PO-125/)).toBeVisible()});
 
-test('generated false match cannot override unresolved review',async({page})=>{
- await page.route('**/api/review',route=>route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([MatchSummary("fake"), PriceBreakdown("bogus", @ToAssistant("select:bogus"))])'}));
- await page.goto('/');await page.getByRole('button',{name:'Unaccepted amendment'}).click();await page.getByRole('button',{name:'Review this revision'}).click();
- await expect(page.getByText('Review required · no confirmed total claim')).toBeVisible();
- await expect(page.getByText('Ready for review · verified clean match')).toHaveCount(0);
- await expect(page.getByText('bogus')).toHaveCount(0);
-});
+test('generated false match cannot override unresolved comparison',async({page})=>{await page.route('**/api/review',route=>route.fulfill({status:200,contentType:'text/plain',body:'root = Stack([MatchSummary("fake"), PriceBreakdown("bogus", @ToAssistant("select:bogus"))])'}));await page.goto('/demo');await useExample(page,'unaccepted');await page.getByLabel(/Send this text to the AI assistant/).check();await page.getByRole('button',{name:'Review this invoice'}).click();await results(page);await expect(page.getByText('Some terms still need checking. No difference is confirmed.')).toBeVisible();await expect(page.getByText('Ready for review · verified clean match')).toHaveCount(0);await expect(page.getByText('bogus')).toHaveCount(0)});
 
-test('Monid invoice replacement feeds the comparison',async({page})=>{
- await page.route('**/api/monid/sample',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({mode:'mock',markdown:'Issuer: Cedar Office Supply (fictional)\nPurchase: PO-024 | Currency: NGN\n[I1] 100 model C-1 office chairs at NGN 40,000 = NGN 4,000,000\n[I2] Discount NGN 0\n[I3] Delivery NGN 180,000\n[I4] Tax NGN 0\n[I5] TOTAL DUE NGN 4,180,000\n[I6] Warranty 3 months',runId:'synthetic-mock',costUsd:0,ocrRan:false,cache:'mock'})}));
- await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider mocked unavailable"}'}));
- await page.goto('/');await page.getByRole('button',{name:'Load original sample'}).click();await page.getByRole('button',{name:'Extract sample PDF via Monid'}).click();
- await expect(page.getByText(/Monid simulated extraction · run synthetic-mock/)).toBeVisible();
- await page.getByRole('button',{name:'Review this revision'}).click();await expect(page.getByText('NGN 380,000').first()).toBeVisible();
-});
+test('Monid sample result feeds the comparison from Demo',async({page})=>{await page.route('**/api/monid/sample',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({mode:'mock',markdown:'Issuer: Cedar Office Supply (fictional)\nPurchase: PO-024 | Currency: NGN\n[I1] 100 model C-1 office chairs at NGN 40,000 = NGN 4,000,000\n[I2] Discount NGN 0\n[I3] Delivery NGN 180,000\n[I4] Tax NGN 0\n[I5] TOTAL DUE NGN 4,180,000\n[I6] Warranty 3 months',runId:'synthetic-mock',costUsd:0,ocrRan:false,cache:'mock'})}));await page.goto('/demo');await page.getByText('See PDF extraction on a public sample').click();await page.getByLabel('Confirm Monid maximum cost').check();await page.getByRole('button',{name:'Extract the sample with Monid'}).click();await expect(page.getByText(/reported cost \$0.000/)).toBeVisible();await page.getByRole('button',{name:'Review this extracted invoice'}).click();await intake(page);await page.getByLabel(/I have checked the conversation and invoice/).check();await review(page);await expect(page.getByText('NGN 380,000').first()).toBeVisible()});

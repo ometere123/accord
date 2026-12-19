@@ -1,0 +1,35 @@
+{
+  "model": "onnx-community/whisper-tiny",
+  "modelRevision": "ff4177021cc41f7db950912b73ea4fdf7d01d8e7",
+  "runtime": "@huggingface/transformers 4.3.2 in a browser worker; q8 quantization; ONNX Runtime WebAssembly",
+  "actualInferenceCalls": 3,
+  "audioUploads": 0,
+  "geminiRequests": 0,
+  "monidCostUsd": 0,
+  "modelDownloadHosts": [
+    "https://cdn.jsdelivr.net",
+    "https://huggingface.co",
+    "https://us.aws.cdn.hf.co"
+  ],
+  "cases": [
+    {
+      "file": "supplier-en.wav",
+      "language": "English (en-US synthetic TTS)",
+      "expected": "Supplier. For purchase order ninety one, twelve cartons at twenty five thousand naira each. Five percent discount. Delivery is free. Buyer. I accept the five percent discount and free delivery.",
+      "observed": "[A1] [00:00–00:07] For purchase order, I will present £25,000. ⟦supplier-en.wav · 00:00–00:07⟧"
+    },
+    {
+      "file": "supplier-fr.wav",
+      "language": "French (fr-FR synthetic TTS)",
+      "expected": "Fournisseur. Pour la commande numéro neuf cent un, douze cartons à vingt-cinq mille nairas chacun. Remise de cinq pour cent. Livraison gratuite. Acheteur. J’accepte la remise de cinq pour cent et la livraison gratuite.",
+      "observed": "[L1] [00:00] Comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment comment ⟦supplier-fr.wav · 00:00⟧"
+    },
+    {
+      "file": "supplier-pidgin.wav",
+      "language": "Nigerian Pidgin synthetic TTS (en-NG voice)",
+      "expected": "Supplier. For purchase order ninety one, twelve cartons na twenty five thousand naira each. I fit give five percent discount. Delivery no cost. Buyer. I accept. Make delivery free.",
+      "observed": "[A1] [00:00–00:08] for the first time, I think it's been 5% discounted. ⟦supplier-pidgin.wav · 00:00–00:08⟧"
+    }
+  ],
+  "assessment": "Failed correctness bar: English omitted seller, purchase number, quantity, discount, delivery and acceptance; French emitted repetitive hallucinated words; Pidgin omitted key terms and hallucinated content. Do not rely on these transcripts to establish agreement."
+}

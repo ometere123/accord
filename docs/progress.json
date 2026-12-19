@@ -1,23 +1,31 @@
 {
-  "goal": "Accord core review and protected Vercel preview",
-  "status": "PARTIAL",
+  "goal": "Accord product evolution and production release",
+  "status": "READY_FOR_PRODUCTION_DEPLOYMENT",
   "milestones": {
     "preflight": "DONE",
     "core": "DONE",
     "openui": "LIVE_VERIFIED_DIRECT_GEMINI",
     "recovery": "DONE",
     "monid_optional": "LIVE_VERIFIED_IN_APP",
-    "verification": "LOCAL_GATE_PASS",
+    "verification": "PASS_FINAL_GATE_28_DOMAIN_16_PLAYWRIGHT_TYPECHECK_LINT_BUILD",
     "submission": "PREPARED_NOT_PUBLISHED",
     "spending_controls": "IMPLEMENTED_AND_LIVE_REDIS_VALIDATED",
     "vercel_project": "CREATED_SSO_PROTECTED",
     "preview_deployment": "READY_PROTECTED_STAGING",
-    "browser_verification": "AUTHENTICATED_HTML_AND_UNAUTHENTICATED_SSO_REDIRECT_VERIFIED; VISUAL_BROWSER_UNAVAILABLE"
+    "browser_verification": "AUTHENTICATED_HTML_AND_UNAUTHENTICATED_SSO_REDIRECT_VERIFIED; VISUAL_BROWSER_UNAVAILABLE",
+    "audio_evaluation": "DONE_LOCAL_WHISPER_QUALITY_REJECTED_MANUAL_FALLBACK_VERIFIED",
+    "product_evolution": "DONE_TWO_TASK_INTAKE_LOCAL_OCR_PDF_AUDIO_FALLBACK_DEMO",
+    "screenshots": "PASS_DESKTOP_1440_MOBILE_390",
+    "production_environment": "NO_PROVIDER_SECRETS_IN_PRODUCTION; PREVIEW_SECRETS_ONLY",
+    "production_protection": "SSO_PREVIEW_ONLY",
+    "production_deployment": "PENDING"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
     "Export requires confirmed same-revision evidence",
-    "Use free OpenUI gateway model from live catalog"
+    "Use free OpenUI gateway model from live catalog",
+    "Private screenshots and invoice photos use browser-local Tesseract.js OCR; source text requires human confirmation and is only transmitted after separate provider consent.",
+    "A quantized multilingual Whisper prototype was tested locally on English, French and Nigerian Pidgin synthetic procurement audio; accuracy failed material terms, so no automated transcription is shipped. Browser-local upload/recording/playback plus editable manually transcribed text is the verified fallback."
   ],
   "checks": [
     {
@@ -222,15 +230,32 @@
       "status": "BLOCKED",
       "mode": "cloud browser",
       "result": "CUA initialization failed repeatedly, including after environment became ready and a clean kernel reset, with \"gaas-browser node_repl sandbox cannot be disabled\". No deployed visual or interactive browser verification claimed. Authenticated Vercel HTML and unauthenticated SSO redirect remain verified."
+    },
+    {
+      "command": "Playwright local OCR on synthetic WhatsApp screenshot and invoice photo",
+      "status": "PASS",
+      "mode": "local Chromium; Tesseract.js assets self-hosted; no Gemini/Monid API calls",
+      "result": "2 browser tests passed. OCR produced editable, source-tagged conversation and invoice text; confirmation remained unchecked. Request monitor observed no non-GET uploads. Tesseract.js 6.0.1, SIMD LSTM runtime and pinned English tessdata_fast model are same-origin assets. Camera picker is present but physical camera hardware was not tested."
+    },
+    {
+      "command": "scripts/check.sh after product evolution and audio fallback",
+      "status": "PASS",
+      "mode": "local Chromium and mocked provider routes",
+      "result": "28 domain tests; 16 Playwright tests including 15-case authored UI matrix, accepted/unaccepted amendments, corrected invoices, ambiguous evidence, stale draft invalidation, navigation/mobile, local OCR/PDF, audio consent/playback, and OpenUI action validation; TypeScript, ESLint and Next production build all passed. Desktop/mobile screenshots in evidence/evolution-*.png."
+    },
+    {
+      "command": "Quantized multilingual Whisper synthetic audio evaluation",
+      "status": "FAIL_SHIP_GATE (graceful fallback verified)",
+      "mode": "local browser inference; no external API",
+      "result": "English omitted material terms and misread currency; French hallucinated thousands of characters; Nigerian Pidgin omitted agreement facts and hallucinated. Three model inferences, 0 Gemini, $0 Monid. See docs/audio-evaluation.md and evidence/audio-whisper-evaluation.json."
     }
   ],
   "blockers": [
-    "Visual interactive browser verification of the deployed page was unavailable because the connected browser runtime failed initialization. The Vercel authenticated fetch and unauthenticated SSO redirect are verified; the user can review the protected preview in their authenticated browser.",
     "Live Gemini and Monid routes intentionally remain disabled in the preview. Enable only after owner review; cumulative usage remains 13/20 requests and $0.004/$0.05 Monid.",
-    "Independent purchasing-operator/holdout study, recorded demo, social post and final hackathon submission remain outstanding by scope."
+    "Production deployment and live production browser verification remain pending after final passing local gate. Audio ASR quality gate failed; manual transcript fallback is available. No customer trial, physical camera-device test, social post or hackathon submission is claimed."
   ],
-  "last_safe_revision": "5c54dd6",
-  "next_action": "Owner reviews the protected staging URL and decides whether to authorize preview live routes or request a visual browser pass in an available session.",
+  "last_safe_revision": "pending-commit-after-final-gate",
+  "next_action": "Commit and push verified work; deploy explicit production target with Preview-only provider secrets and public production APIs disabled; verify public Home/Demo and disabled endpoints using Playwright, capture production screenshots and update release evidence.",
   "resource_usage": {
     "gemini_inference_requests": 13,
     "gemini_limit": 20,
@@ -244,6 +269,9 @@
     "monid_spent_usd": 0.004,
     "monid_limit_usd": 0.05,
     "post_checkpoint_live_provider_requests": 0,
-    "redis_only_validation": true
+    "redis_only_validation": true,
+    "audio_model_inferences": 3,
+    "audio_uploads": 0,
+    "post_checkpoint_monid_spend_usd": 0
   }
 }

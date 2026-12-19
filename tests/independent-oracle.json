@@ -1,0 +1,22 @@
+{
+  "case": "PO-901 (synthetic, independently authored before app run)",
+  "calculation": {
+    "quantity": 12,
+    "unitPriceNgn": 25000,
+    "grossNgn": 300000,
+    "acceptedDiscountPercent": 5,
+    "acceptedDiscountNgn": 15000,
+    "acceptedDeliveryNgn": 0,
+    "agreedTotalNgn": 285000,
+    "invoiceDiscountNgn": 0,
+    "invoiceDeliveryNgn": 18000,
+    "invoiceTotalNgn": 318000,
+    "supportedDifferenceNgn": 33000,
+    "expectedIssueDeltasNgn": {"discount": 15000, "delivery": 18000}
+  },
+  "invoiceOnlyBaseline": {
+    "observedInvoiceTotalNgn": 318000,
+    "varianceNgn": null,
+    "result": "cannot determine the accepted total or supported delta without the agreement"
+  }
+}

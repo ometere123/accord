@@ -1,0 +1,17 @@
+[
+  {
+    "file": "supplier-en.wav",
+    "locale": "en-US",
+    "expected": "Supplier. For purchase order ninety one, twelve cartons at twenty five thousand naira each. Five percent discount. Delivery is free. Buyer. I accept the five percent discount and free delivery."
+  },
+  {
+    "file": "supplier-fr.wav",
+    "locale": "fr-FR",
+    "expected": "Fournisseur. Pour la commande numéro neuf cent un, douze cartons à vingt-cinq mille nairas chacun. Remise de cinq pour cent. Livraison gratuite. Acheteur. J’accepte la remise de cinq pour cent et la livraison gratuite."
+  },
+  {
+    "file": "supplier-pidgin.wav",
+    "locale": "en-NG",
+    "expected": "Supplier. For purchase order ninety one, twelve cartons na twenty five thousand naira each. I fit give five percent discount. Delivery no cost. Buyer. I accept. Make delivery free."
+  }
+]

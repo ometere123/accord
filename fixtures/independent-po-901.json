@@ -1,0 +1,6 @@
+{
+  "quote": "Supplier: Northwind Grains (fictional)\nPurchase: PO-901 | Currency: NGN\n[Q1] 12 cartons at NGN 25,000 each",
+  "messages": "PO-901\n[M1] Supplier: 12 cartons at NGN 25,000, 5% off, delivery free, tax zero, 6-month warranty.\n[M2] Buyer: Confirmed for PO-901: 12 cartons at NGN 25,000 each, 5% discount, free delivery, 6-month warranty.",
+  "invoice": "Issuer: Northwind Grains (fictional)\nPurchase: PO-901 | Currency: NGN\n[I1] 12 cartons at NGN 25,000 = NGN 300,000\n[I2] Discount NGN 0\n[I3] Delivery NGN 18,000\n[I4] Tax NGN 0\n[I5] TOTAL DUE NGN 318,000\n[I6] Warranty 6 months",
+  "amendment": ""
+}

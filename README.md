@@ -1,28 +1,51 @@
 # Accord
 
-Accord is a synthetic, pre-payment invoice review prototype. It checks one purchase's invoice against terms accepted in a quote and messages, then drafts a correction with source citations. It does not authorize payment or verify identities.
+**Know what was agreed before you pay.** Accord helps a business check a supplier invoice against the terms accepted in a quotation or supplier conversation before payment.
 
-## For judges, start here
+Accord calculates amounts and decides whether a term is supported. An assistant can arrange the review and offer evidence-bound actions, but it cannot change the comparison. Accord does not process payments, contact suppliers, authenticate chat participants, or connect to WhatsApp.
 
-1. Run `npm ci` and `npm run dev` with Node 24. Set `GEMINI_API_KEY` server-side for direct free-tier Gemini generation when available, or `THESYS_API_KEY` for the preserved Gateway path. In this Cloud environment, use `NODE_USE_ENV_PROXY=1 npm run dev` to reach the gateway through the configured proxy.
-2. Open `http://localhost:3000`. Select **Load original sample**, then **Review this revision**. The expected synthetic difference is NGN 380,000: NGN 200,000 discount and NGN 180,000 delivery, plus a warranty issue.
-3. Inspect source lines, select issues, create and download the correction and JSON receipt. Choose **Accepted amendment** and review again. The supported difference becomes NGN 200,000. **Unaccepted amendment** holds the delivery claim unresolved. **Corrected invoice** and **Matching amended invoice** are clean.
-4. The OpenUI panel streams a model-composed workspace using `@openuidev/react-lang` and the configured provider. The managed Gateway models previously returned provider errors. Direct `gemini-3.5-flash-lite` now produces streamed OpenUI Lang; live generated selections, draft actions, clarification and distinct review layouts were verified in the browser. The calculated evidence view remains usable and is not labeled as generated.
+## Try Accord
 
-A server-side provider key is required for the live panel. Never place it in a public environment variable. Custom text is held only in the browser tab and is sent to OpenUI on review. Reload clears it. Documents are user-supplied; role labels are not authenticated.
+- **Home:** `/` — the problem and the short workflow.
+- **Review Intake:** `/intake` — add supplier conversation and invoice text.
+- **Review Results:** `/results` — inspect calculations, evidence and uncertain terms.
+- **Resolution:** `/resolution` — prepare a message and evidence receipt; you decide whether to send it.
+- **Demo:** `/demo` — synthetic scenarios, two recorded assistant layouts, and the previously verified public Monid sample extraction. Recorded examples make no model calls. The live Monid control appears only outside production and requires explicit approval; it accepts only the public synthetic PDF, charges at most $0.002 per run, and has OCR off.
 
-Run `scripts/check.sh` for typecheck, lint, domain controls, browser checks and production build. Live provider probes are separate from this offline gate.
+## Run locally
 
-## Architecture and limits
+Requires Node.js 24 and npm.
 
-`lib/domain.ts` computes exact integer NGN amounts for supported one-item NGN purchases. Quote and buyer acceptance establish terms; supplier-only amendments do not. New edits synchronously invalidate the review and draft. The generated OpenUI controls carry issue IDs and actions; the app resolves IDs against the current review before changing selection. The downloaded receipt contains the revision, selected issues, calculated subtotal, and SHA-256 hashes of the source text. Hashes show integrity, not truth. This is a bounded prototype with English text patterns, one item per purchase, and no tax/FX interpretation. It has no authentication or durable multi-user storage.
+```bash
+npm ci
+npm run dev
+```
 
-Monid discovery found `context.dev /parse` for public HTTPS files up to 25 MB. Its inspected price is $0.002 base, with extra OCR charges; OCR was not run. Two live OCR-off synthetic extraction runs cost $0.004 total; the in-app run fed the comparison. The bonus submission remains owner-controlled.
+Open `http://localhost:3000`, choose **Demo**, and load a fictional scenario into Review Intake. You can then change the text/PDF/photo sources, review and confirm the extracted text, and compare. Provider generation is a separate, explicit choice in Review Intake. Do not put provider keys in browser-visible or `NEXT_PUBLIC_` variables.
 
-No remote deployment or recorded judge video has been completed.
+## Add source material
 
-Preview readiness and cost controls are documented in `docs/deployment.md`. A local build is not a deployed preview.
+Start with the supplier conversation and invoice. Pasted text is the simplest path. Expand the intake options for exported `.txt` files, WhatsApp screenshots, quotations, later agreement changes, PDFs, invoice photos, or audio. Text PDF parsing and screenshot/photo OCR run in the browser with self-hosted PDF.js and Tesseract assets. Audio can be uploaded or recorded locally and played in the tab, but Accord does **not** transcribe it reliably yet; type a transcript manually and check it against the original. Never rely on an unverified automated transcript for amounts or acceptance. Pidgin and French audio transcription are not verified; see [the audio evaluation](docs/audio-evaluation.md).
 
-The sample PDF can be extracted through Monid using the explicit button. The provider returned the real synthetic invoice Markdown with OCR off in two live runs totaling $0.004. The button records the Monid run ID and cost and replaces the invoice source text; see `docs/submission-checklist.md` for remaining gates.
+Imported text remains editable. Confirm it before comparison. Accord requires explicit opt-in before sending source text to a configured OpenUI provider. Images, PDFs, audio and text files are never sent to Monid. The Monid action accepts only the public synthetic sample PDF and requires an explicit maximum-cost confirmation.
 
-The resource and acceptance record is in `docs/evaluation.md`. A protected preview, independent customer evaluation and final submission remain outstanding.
+## Engineering checks
+
+```bash
+scripts/check.sh
+```
+
+The gate runs TypeScript, ESLint, deterministic-domain tests, Playwright browser scenarios (including local OCR, navigation, mobile width, local audio recording/playback and recorded-demo actions), then a production build. Provider calls are mocked in routine browser tests. Synthetic OCR fixtures are in `fixtures/`; the independently authored PO-901 oracle is `tests/independent-oracle.json`.
+
+## Safety and limits
+
+- One NGN purchase and one line item at a time; no tax or FX calculation.
+- The rules-based comparison holds missing, mismatched, ambiguous or supplier-only terms unresolved.
+- Quotation is optional when the conversation has a supplier proposal and buyer acceptance.
+- Speaker labels are user-provided and are not authenticated.
+- Text PDF extraction, Tesseract OCR and playback stay in browser memory. Files are not uploaded by import. Human confirmation is required after extraction.
+- Audio recording is consent-gated and local. Reliable automated English, Nigerian Pidgin and French transcription is not available yet; users must transcribe manually.
+- Live Gemini and Monid routes stay disabled in the public production build. Redis-backed spending/idempotency controls remain fail-closed in deployments where live preview access is explicitly configured.
+- Cumulative recorded usage remains 13/20 Gemini requests and $0.004/$0.05 Monid. Local Whisper evaluation used three on-device inferences and no paid API calls. No credits or services were purchased.
+
+See [architecture](docs/architecture.md), [verification and evaluation](docs/evaluation.md), [release notes](docs/deployment.md), [three-minute judge walkthrough](docs/judge-script.md), [audio evaluation](docs/audio-evaluation.md), and [submission materials](docs/submission-draft.md). No hackathon entry has been submitted.

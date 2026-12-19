@@ -14,7 +14,7 @@ Checkpoint: `fa96d54`. Keep every existing `scripts/check.sh` gate, including th
 - Exported/pasted conversation text and an optional quote can be edited before review.
 - A text PDF is parsed locally in the browser; its filename/page line references remain visible and source text never goes to Monid or a public URL. The reviewer sees and confirms extracted text before comparison.
 - A synthetic public sample PDF may use the existing Monid route only after live schema/price inspection and an explicit, visible maximum-cost confirmation. Display actual provider cost after the call. Private file inputs must never call the public Monid sample route.
-- Image/screenshot preview is local only. If no inspected, budget-safe image extraction route exists, clearly request transcription and do not imply OCR succeeded. Camera capture is not claimed without a device-backed check.
+- Screenshot and invoice-photo OCR run locally with self-hosted Tesseract.js assets. OCR text is editable, source-tagged, and must be confirmed by the user. Camera capture is offered through the browser's `capture="environment"` file input; Playwright verified synthetic file selection, not a physical camera device. No image bytes are sent to Monid or an OCR endpoint.
 - Missing, ambiguous, mismatched, or unconfirmed material input stays in `REVIEW_REQUIRED`; it cannot produce a supported correction draft.
 
 ## Comparison and resolution

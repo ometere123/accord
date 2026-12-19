@@ -26,15 +26,23 @@ const cases:{name:string;input:Input;status:'checked'|'held'|'clean';delta?:numb
 test('authored comparison matrix stays evidence-bound in the UI',async({page})=>{
  test.setTimeout(90000);
  await page.route('**/api/review',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Provider mocked unavailable"}'}));
- await page.goto('/');
+ const ensureOpen=async(label:string)=>{const summary=page.locator('summary').filter({hasText:label}).last();if(!await summary.evaluate((node:HTMLElement)=>Boolean(node.closest('details')?.open)))await summary.click()};
+ const reveal=async(label:string,name:string)=>{await ensureOpen(label);await expect(page.getByRole('textbox',{name})).toBeVisible()};
+ await page.goto('/intake');
  for(const item of cases){
-  await page.getByPlaceholder('Paste quote text').fill(item.input.quote);
-  await page.getByPlaceholder('Paste messages text').fill(item.input.messages);
-  await page.getByPlaceholder('Paste invoice text').fill(item.input.invoice);
-  await page.getByPlaceholder('Paste amendment text').fill(item.input.amendment);
-  await page.getByRole('button',{name:'Review this revision'}).click();
-  if(item.status==='held')await expect(page.getByText('Review required · no confirmed total claim'),item.name).toBeVisible();
+  await ensureOpen('Upload a chat export, screenshot or voice note');
+  await reveal('Add a quotation (optional)','Quote');
+  await page.getByRole('textbox',{name:'Quote'}).fill(item.input.quote);
+  await page.getByRole('textbox',{name:'Conversation'}).fill(item.input.messages);
+  await page.getByRole('textbox',{name:'Invoice'}).fill(item.input.invoice);
+  await reveal('Add a later change to your agreement','Amendment');
+  await page.getByRole('textbox',{name:'Amendment'}).fill(item.input.amendment);
+  await page.getByLabel(/I have checked the conversation and invoice/).check();
+  await page.getByRole('button',{name:'Review this invoice'}).click();
+  {const link=page.getByRole('link',{name:'Review Results',exact:true});if(!await link.isVisible())await page.getByRole('button',{name:'Open navigation'}).click();await link.click()}
+  if(item.status==='held')await expect(page.getByText('Some terms still need checking. No difference is confirmed.'),item.name).toBeVisible();
   else if(item.status==='clean')await expect(page.getByText('Ready for review · no difference'),item.name).toBeVisible();
-  else{await expect(page.getByText('Checked · inspect exceptions'),item.name).toBeVisible();await expect(page.getByText(`NGN ${item.delta!.toLocaleString('en-US')}`).first(),item.name).toBeVisible()}
+  else{await expect(page.getByText('Difference found · check the details'),item.name).toBeVisible();await expect(page.getByText(`NGN ${item.delta!.toLocaleString('en-US')}`).first(),item.name).toBeVisible()}
+  {const link=page.getByRole('link',{name:'Review Intake',exact:true});if(!await link.isVisible())await page.getByRole('button',{name:/navigation/}).click();await link.click()}
  }
 });

@@ -15,10 +15,13 @@
     "@openuidev/lang-core": "^1.0.0",
     "@openuidev/react-lang": "^1.0.0",
     "@upstash/redis": "^1.41.1",
+    "geist": "1.5.1",
     "next": "16.1.3",
     "openai": "^6.16.0",
+    "pdfjs-dist": "4.10.38",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "tesseract.js": "6.0.1",
     "zod": "^4.3.6"
   },
   "devDependencies": {

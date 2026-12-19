@@ -1,14 +1,13 @@
 # Accord submission checklist
 
-- [x] Synthetic quote, messages, original and control invoices in repository.
-- [x] Deterministic comparison, cited correction download and revision invalidation checked locally.
-- [x] Direct Gemini `gemini-3.5-flash-lite` using a standalone OpenUI system prompt; two distinct live OpenUI compositions and generated actions verified in browser.
-- [x] Monid `/parse` schema and pricing inspected; synthetic PDF extracted live with OCR off. Two runs cost $0.004 total; one was exercised through Accord and fed its comparison.
-- [x] Author-created 15-case browser matrix with four clean controls; provider mocked for this routine gate.
-- [x] Supplier-only and stale-response mutation controls killed in an isolated temporary worktree.
-- [ ] Independent human or holdout evaluation.
-- [x] Final `scripts/check.sh`: 25 domain tests, 8 browser tests (including 15 UI cases), typecheck, lint and production build; `evidence/check.log`.
-- [ ] Protected Vercel preview with server-only credentials and a durable spending gate, then fresh-session URL check.
-- [ ] One-minute video, repository link and required social post. Owner controls publication and submission.
+- [x] Supplier conversation and invoice intake, local selectable-PDF parsing, local screenshot/photo OCR, source confirmation, evidence-bound deterministic comparison, revision-safe correction drafts and revised-invoice recheck.
+- [x] OpenUI Lang renderer and validated interactive recorded generations; direct Gemini route remains disabled in public production.
+- [x] Monid schema and complete request pricing inspected before use; synthetic text PDF extracted with OCR off at $0.002/run, $0.004 cumulative; production Monid route disabled.
+- [x] 15-case browser matrix with manually specified outcomes; 28 domain tests and 16 Playwright tests pass, plus typecheck, lint and production build via `scripts/check.sh`.
+- [x] Independent synthetic PO-901 oracle compared with an invoice-only baseline; measured deterministic outcome documented without savings/customer claims.
+- [x] Multilingual Whisper prototype tested on English, French and Nigerian Pidgin synthetic procurement speech; unreliable outputs rejected. Local recording/playback and manual transcript fallback documented.
+- [x] Browser screenshots captured for desktop and mobile in `evidence/evolution-desktop.png` and `evidence/evolution-mobile.png`.
+- [x] Protected preview and production no-spend configuration reviewed; actual URLs/deployment IDs and browser observations are recorded in `docs/progress.json` after release.
+- [ ] Hackathon entry, social posts, and any public announcement. These require the owner's separate authorization.
 
-No deployment, video, independent customer trial or hackathon submission is claimed.
+Submission draft and the three-minute judge walkthrough are ready for owner review. No entry or social post has been published.

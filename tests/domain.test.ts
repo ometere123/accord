@@ -1,9 +1,29 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {review,draft} from '../lib/domain';
+import independent from './independent-oracle.json';
 const fixture=(n:string)=>readFileSync(new URL(`../fixtures/${n}`,import.meta.url),'utf8');
 const base={quote:fixture('quote.txt'),messages:fixture('negotiation.txt'),invoice:fixture('invoice.txt'),amendment:''};
 describe('frozen controls',()=>{
+ it('independent PO-901 case matches the precomputed oracle and beats invoice-only evidence scope',()=>{
+  const input=JSON.parse(fixture('independent-po-901.json'));
+  const r=review(input,901);
+  expect(r.status).toBe('CHECKED');
+  expect(r.agreed).toBe(independent.calculation.agreedTotalNgn);
+  expect(r.invoiced).toBe(independent.calculation.invoiceTotalNgn);
+  expect(r.supportedDelta).toBe(independent.calculation.supportedDifferenceNgn);
+  expect(Object.fromEntries(r.issues.filter(x=>x.delta!==null).map(x=>[x.key.toLowerCase(),x.delta]))).toEqual(independent.calculation.expectedIssueDeltasNgn);
+  expect(independent.invoiceOnlyBaseline.varianceNgn).toBeNull();
+ });
+ it('accepts an optional quote when supplier terms and buyer acceptance are both in conversation',()=>{
+  const input=JSON.parse(fixture('independent-po-901.json'));
+  const r=review({...input,quote:''},902);
+  expect(r.status).toBe('CHECKED');
+  expect(r.purchase).toBe('PO-901');
+  expect(r.supplier).toBe('Northwind Grains');
+  expect(r.agreed).toBe(285000);
+  expect(r.supportedDelta).toBe(33000);
+ });
  it('original and supported draft',()=>{const r=review(base);expect(r.status).toBe('CHECKED');expect(r.agreed).toBe(3800000);expect(r.supportedDelta).toBe(380000);expect(r.issues.map(x=>x.id)).toEqual(['discount','delivery','warranty']);expect(draft(r,['discount','delivery']).receipt.selectedDelta).toBe(380000)});
  it('accepted amendment',()=>{const r=review({...base,amendment:fixture('accepted-amendment.txt')});expect(r.agreed).toBe(3980000);expect(r.supportedDelta).toBe(200000);expect(r.issues.map(x=>x.id)).toEqual(['discount','warranty'])});
  it('supplier-only amendment holds',()=>{const r=review({...base,amendment:fixture('unaccepted-amendment.txt')});expect(r.status).toBe('REVIEW_REQUIRED');expect(r.supportedDelta).toBeNull();expect(r.issues.find(x=>x.id==='delivery')?.status).toBe('unresolved');expect(()=>draft(r,['discount'])).toThrow()});
@@ -17,7 +37,8 @@ describe('frozen controls',()=>{
  it('buyer-only discount is held',()=>{const messages=base.messages.replace('5% off the chair subtotal','2% off the chair subtotal');expect(review({...base,messages}).status).toBe('REVIEW_REQUIRED')});
  it('buyer confirmation of another unit price is held',()=>{const messages=base.messages.replace('100 C-1 chairs at NGN 40,000 each','100 C-1 chairs at NGN 50,000 each');expect(review({...base,messages}).status).toBe('REVIEW_REQUIRED')});
  it('different item is held',()=>{const r=review({...base,invoice:base.invoice.replaceAll('chairs','tables')});expect(r.status).toBe('REVIEW_REQUIRED')});
- it('missing quote is held',()=>expect(review({...base,quote:''}).status).toBe('REVIEW_REQUIRED'));
+ it('quote is optional when supplier proposal and buyer acceptance are in the conversation',()=>{const r=review({...base,quote:''});expect(r.status).toBe('CHECKED');expect(r.supportedDelta).toBe(380000)});
+ it('without quote, supplier proposal and buyer acceptance still required',()=>expect(review({...base,quote:'',messages:''}).status).toBe('REVIEW_REQUIRED'));
  it('wrong currency is held',()=>expect(review({...base,invoice:base.invoice.replaceAll('NGN','USD')}).status).toBe('REVIEW_REQUIRED'));
  it('tampered invoice total is held',()=>expect(review({...base,invoice:base.invoice.replace('4,180,000','4,190,000')}).status).toBe('REVIEW_REQUIRED'));
  it('changed delivery fee reconciles',()=>{const i=base.invoice.replaceAll('180,000','100,000').replace('4,180,000','4,100,000');expect(review({...base,invoice:i}).supportedDelta).toBe(300000)});
