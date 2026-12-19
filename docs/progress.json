@@ -321,6 +321,24 @@
       "status": "PASS",
       "mode": "local mocked provider paths; installed Playwright/Chromium; no live provider calls",
       "result": "TypeScript, ESLint, 38 Vitest tests, 16 Playwright tests, and Next production build passed. Initial lint identified only temporary scripts in Git-ignored work/; ESLint now excludes that scratch directory. No application behavior or test coverage was changed."
+    },
+    {
+      "command": "scripts/check.sh on copy of a259171 with navigation and language updates",
+      "status": "PASS",
+      "mode": "local mock/disabled providers, isolated evidence",
+      "result": "Typecheck, lint, 38 Vitest tests, 16 Playwright tests and production build passed; no live provider requests. Later privacy clarification is separately regression tested."
+    },
+    {
+      "command": "playwright test evolution.spec.ts core.spec.ts after privacy clarification",
+      "status": "PASS",
+      "mode": "local, provider credentials removed",
+      "result": "10 browser tests passed; no live provider requests."
+    },
+    {
+      "command": "playwright test at 390x844 viewport",
+      "status": "PASS",
+      "mode": "local mocked/disabled providers",
+      "result": "All 16 Playwright tests passed at mobile viewport; no live provider requests."
     }
   ],
   "blockers": [
@@ -329,7 +347,7 @@
     "Automated speech transcription is not shipped. The three synthetic Gemini audio outputs had raw WER 33.3%, 48.6%, and 31.0%, and French omitted buyer attribution; Google Free Tier terms prohibit confidential or personal data."
   ],
   "last_safe_revision": "26dae56 (production source remains 62d1b29)",
-  "next_action": "Review final evidence and submission materials; verify official Burn The Chat submission requirements/deadline and obtain owner authorization before submitting. Do not enable private-evidence Gemini, production Monid, paid routes, or social publication.",
+  "next_action": "Complete focused regression check; verify event rules and deadline from the organizer, review production deployment and screenshots, then seek authorization before submission.",
   "resource_usage": {
     "gemini_inference_requests": 17,
     "gemini_limit": 20,

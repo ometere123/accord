@@ -2,9 +2,9 @@
 
 **0:00–0:20 — The job.** Open Home. Say: “Accord checks the supplier conversation we accepted against the invoice we are about to pay. It does not pay or contact the supplier.” Show the NGN 285,000 / NGN 318,000 synthetic PO-901 example in the hero.
 
-**0:20–0:45 — Intake.** Go to Demo and choose **Original invoice · ₦380,000**, then **Use this example in Review Intake**. Show the two main tasks: conversation first, invoice second. Expand alternatives briefly. State that text PDFs and screenshot/photo OCR run in the browser; recordings can be played locally and transcripts are editable, but audio transcription is not enabled for actual supplier records.
+**0:20–0:45 — Intake.** Go to Demo and choose **Original invoice · ₦380,000**, then **Use this example in New Review**. Show the two main tasks: conversation first, invoice second. Expand alternatives briefly. State that text PDFs and screenshot/photo OCR run in the browser; recordings can be played locally and transcripts are editable, but audio transcription is not enabled for actual supplier records.
 
-**0:45–1:20 — Deterministic result.** Review and confirm the synthetic text, leave assistant generation off, then choose **Review this invoice**. Open Review Results. Show agreed NGN 3,800,000 and invoiced NGN 4,180,000, with the NGN 380,000 difference split into discount and delivery; point to cited evidence. Amounts come from local rules, not generated text.
+**0:45–1:20 — Deterministic result.** Review and confirm the synthetic text, leave assistant generation off, then choose **Review this invoice**. Open Findings. Show agreed NGN 3,800,000 and invoiced NGN 4,180,000, with the NGN 380,000 difference split into discount and delivery; point to cited evidence. Amounts come from local rules, not generated text.
 
 **1:20–1:55 — OpenUI matters.** Return to Demo. Click **Original invoice · ₦380,000**, select the generated discount control, and show that it updates Accord's selected issue. Switch to **Supplier-only change · unresolved**, then click **Clarify delivery**. The action opens the current evidence; delivery stays unresolved. These are two recorded live assistant layouts rendered from saved output. The public recorded demo makes no Gemini requests.
 

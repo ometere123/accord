@@ -4,9 +4,9 @@ async function navigate(page:Page,label:string){const link=page.getByRole('link'
 
 test('multipage navigation reaches intake, results, resolution and demo',async({page})=>{
  await page.goto('/');await expect(page.getByRole('heading',{name:'Know what was agreed before you pay.'})).toBeVisible();
- await navigate(page,'Review Intake');await expect(page.getByRole('heading',{name:'Add the conversation and invoice.'})).toBeVisible();
- await navigate(page,'Review Results');await expect(page.getByText(/No review is active yet/)).toBeVisible();
- await navigate(page,'Resolution');await expect(page.getByText(/No current review/)).toBeVisible();
+ await navigate(page,'New Review');await expect(page.getByRole('heading',{name:'Add the conversation and invoice.'})).toBeVisible();
+ await navigate(page,'Findings');await expect(page.getByText(/No review is active yet/)).toBeVisible();
+ await navigate(page,'Corrections');await expect(page.getByText(/No current review/)).toBeVisible();
  await navigate(page,'Demo');await expect(page.getByText('RECORDED · NO MODEL CALLS')).toBeVisible();
 });
 

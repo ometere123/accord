@@ -9,9 +9,9 @@ Accord calculates amounts and decides whether a term is supported. An assistant 
 ## Try Accord
 
 - **Home:** `/` — the problem and the short workflow.
-- **Review Intake:** `/intake` — add supplier conversation and invoice text.
-- **Review Results:** `/results` — inspect calculations, evidence and uncertain terms.
-- **Resolution:** `/resolution` — prepare a message and evidence receipt; you decide whether to send it.
+- **New Review:** `/intake` — add supplier conversation and invoice text.
+- **Findings:** `/results` — inspect calculations, evidence and uncertain terms.
+- **Corrections:** `/resolution` — prepare a message and evidence receipt; you decide whether to send it.
 - **Demo:** `/demo` — synthetic scenarios, two recorded assistant layouts, and the previously verified public Monid sample extraction. Recorded examples make no model calls. Monid sample extraction is disabled in production; historical public synthetic runs used OCR-off at $0.002 each. The live Gemini option, when enabled, accepts only fixed synthetic Demo cases after explicit consent and uses the documented Free Tier.
 
 ## Run locally
@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`, choose **Demo**, and load a fictional scenario into Review Intake. You can then change the text/PDF/photo sources, review and confirm the extracted text, and compare. Provider generation is a separate, explicit choice in Review Intake. Do not put provider keys in browser-visible or `NEXT_PUBLIC_` variables.
+Open `http://localhost:3000`, choose **Demo**, and load a fictional scenario into New Review. You can then change the text/PDF/photo sources, review and confirm the extracted text, and compare. Provider generation is a separate, explicit choice in New Review. Do not put provider keys in browser-visible or `NEXT_PUBLIC_` variables.
 
 ## Add source material
 

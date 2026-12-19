@@ -25,3 +25,11 @@
 ## Next step
 
 Review the evidence and submission materials, then verify the official Burn The Chat deadline, eligibility, exact submission fields, destination and status from an authoritative event source. Do not submit, publish social posts, expose private evidence to Gemini, enable production Monid, or expand scope without the required authorization. Record the official-rule source and date. If competition submission requires owner action, present the ready package for review.
+
+## Cloud continuation: navigation and plain language
+
+- Starting point: clean `work` at `a259171`. Updated navigation to Home, New Review, Findings, Corrections and Demo; simplified homepage and clarified the public private-record restriction. Existing deterministic logic, provider gates and counters were not changed.
+- On an isolated copy, the updated navigation and homepage passed typecheck, lint, 38 unit tests, 16 Playwright tests and a production build with provider credentials removed. A subsequent privacy-copy clarification passed 10 focused Playwright tests. Existing evidence remains untouched.
+- Recorded budgets remain development Gemini 17/20 attempts, production Demo 5/50 lifetime (daily count is historical), and Monid $0.004/$0.05. No provider requests were made during this continuation.
+- No authoritative Burn The Chat event page or deadline has been identified; the owner was asked for its URL. Do not submit until requirements are confirmed and submission is authorized. Minimized business facts are not assumed safe to send to Google Free Tier. Monid remains limited to the historical public example.
+- All 16 Playwright tests also passed at 390 × 844 in the isolated copy with providers disabled.
