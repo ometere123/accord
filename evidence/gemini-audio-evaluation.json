@@ -1,0 +1,75 @@
+{
+  "model": "gemini-transcribe-1",
+  "synthetic_cases": 3,
+  "successful_requests": 3,
+  "failed_no_http_attempts": 1,
+  "automatic_retries": 0,
+  "monid_cost_usd": 0,
+  "gemini_cost_usd": 0,
+  "token_usage": "Not retained by the request script; unknown",
+  "wer_method": "Case-insensitive Unicode word tokens; punctuation removed; numbers not canonicalized; standard edit distance divided by reference words.",
+  "cases": [
+    {
+      "file": "supplier-en.wav",
+      "language": "en-US",
+      "http_status": 200,
+      "reference_words": 30,
+      "hypothesis_words": 26,
+      "word_edits": 10,
+      "wer": 0.333,
+      "fields": {
+        "purchase_order_91": true,
+        "quantity_12": true,
+        "unit_price_ngn_25000": true,
+        "discount_5_percent": true,
+        "free_delivery": true,
+        "buyer_acceptance_attributed": true
+      }
+    },
+    {
+      "file": "supplier-fr.wav",
+      "language": "fr-FR",
+      "http_status": 200,
+      "reference_words": 35,
+      "hypothesis_words": 24,
+      "word_edits": 17,
+      "wer": 0.486,
+      "fields": {
+        "purchase_order_91": true,
+        "quantity_12": true,
+        "unit_price_ngn_25000": true,
+        "discount_5_percent": true,
+        "free_delivery": true,
+        "buyer_acceptance_attributed": false
+      }
+    },
+    {
+      "file": "supplier-pidgin.wav",
+      "language": "en-NG",
+      "http_status": 200,
+      "reference_words": 29,
+      "hypothesis_words": 26,
+      "word_edits": 9,
+      "wer": 0.31,
+      "fields": {
+        "purchase_order_91": true,
+        "quantity_12": true,
+        "unit_price_ngn_25000": true,
+        "discount_5_percent": true,
+        "free_delivery": true,
+        "buyer_acceptance_attributed": true
+      }
+    }
+  ],
+  "critical_field_counts": {
+    "purchase_order_91": "3/3",
+    "quantity_12": "3/3",
+    "unit_price_ngn_25000": "3/3",
+    "discount_5_percent": "3/3",
+    "free_delivery": "3/3",
+    "buyer_acceptance_attributed": "2/3"
+  },
+  "discrepancy_detection": "Not evaluated end-to-end from audio transcripts.",
+  "false_positive_rate": "Not estimable: all three audio cases are accepted offers; no negative/ambiguous speech samples.",
+  "decision": "Do not advertise or enable remote transcription for real supplier recordings. Google Free Tier terms prohibit confidential/personal content; WER is substantial, French speaker attribution was omitted, and human review is mandatory. Retain local playback and manual editable transcript."
+}

@@ -1,0 +1,7 @@
+{
+  "model": "gemini-transcribe-1",
+  "file": "supplier-fr.wav",
+  "httpStatus": 200,
+  "transcript": "Pour la commande numéro 901, 12 cartons à 25000 chacun, remise de 5 %, livraison gratuite. J'accepte la remise de 5 % et la livraison gratuite.",
+  "error": null
+}

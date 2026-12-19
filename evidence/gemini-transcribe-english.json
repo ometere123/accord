@@ -1,0 +1,7 @@
+{
+  "model": "gemini-transcribe-1",
+  "file": "supplier-en.wav",
+  "httpStatus": 200,
+  "transcript": "Supplier: For purchase order 91, 12 cartons at 25,000 naira each, 5% discount. Delivery is free. Buyer: I accept the 5% discount and free delivery.",
+  "error": null
+}

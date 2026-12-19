@@ -1,6 +1,6 @@
 {
   "goal": "Accord product evolution and production release",
-  "status": "PRODUCTION_RELEASE_VERIFIED_WITH_AUDIO_ASR_LIMITATION",
+  "status": "MULTILINGUAL_WRITTEN_EVALUATED_AUDIO_SYNTHETIC_TESTED_PRIVATE_TRANSCRIPTION_DISABLED",
   "milestones": {
     "preflight": "DONE",
     "core": "DONE",
@@ -20,7 +20,9 @@
     "production_protection": "SSO_PREVIEW_ONLY",
     "production_deployment": "READY dpl_ACYGBf2DrrNen4DNpttSxpd8u3oW",
     "production_verification": "PASS_PLAYWRIGHT_PUBLIC_HOME_DEMO_ACTION_MOBILE_AND_NO_SPEND_DEMO",
-    "preview_browser_verification": "PASS_UNAUTHENTICATED_REDIRECT_TO_VERCEL_SSO_LOGIN"
+    "preview_browser_verification": "PASS_UNAUTHENTICATED_REDIRECT_TO_VERCEL_SSO_LOGIN",
+    "multilingual_written_evaluation": "PASS_7_AUTHORED_CASES_LIMITED_PHRASE_NORMALIZATION_NO_GENERAL_ACCURACY_CLAIM",
+    "audio_gemini_transcribe": "3_SYNTHETIC_HTTP_200_WER_33_3_48_6_31_0; CONFIDENTIAL_REAL_AUDIO_BLOCKED_BY_FREE_TIER_TERMS"
   },
   "decisions": [
     "One purchase and currency, browser-memory custom inputs",
@@ -274,16 +276,46 @@
       "status": "PASS",
       "mode": "Vercel SSO-protected staging target plus unauthenticated Chromium request",
       "result": "Deployment dpl_7nFG6SsTVUdvKRpYnRgztE9HZuGC READY from commit baf28fa6dada851f93ec232d73cf9d9ca0a23513. Project SSO protection enabled for Preview. Unauthenticated Chromium reached Vercel login redirect, not app content. Preview live flags confirmed false; request caps retained at 8/minute and 7 Gemini requests."
+    },
+    {
+      "command": "Offline multilingual written-evidence oracle",
+      "status": "PASS",
+      "mode": "offline manually authored synthetic cases",
+      "result": "7/7 narrowly defined French, Nigerian Pidgin, and mixed phrase cases matched deterministic expected decisions, financial outcomes and original evidence references. This is not broad language or translation accuracy."
+    },
+    {
+      "command": "Synthetic multilingual audio evaluation with gemini-transcribe-1",
+      "status": "PASS_BOUNDED_SYNTHETIC_CASES_ONLY",
+      "mode": "three eSpeak synthetic recordings; official Free Tier price $0; owner confirmed billing disabled; automatic retries off",
+      "result": "English, French, Nigerian Pidgin each returned HTTP 200. Raw WER: 33.3%, 48.6%, 31.0%. Key fields PO/quantity/unit price/discount/free delivery 5/5 in each; French buyer-role label omitted (acceptance attribution 2/3). No end-to-end discrepancy/ambiguity/false-positive evaluation. A prior direct fetch failure is conservatively counted as another attempt. See evidence/gemini-audio-evaluation.json. No real supplier audio sent; Google Free Tier terms prohibit sensitive/confidential/personal data."
+    },
+    {
+      "command": "Offline multilingual written-evidence oracle",
+      "status": "PASS",
+      "mode": "offline independently authored synthetic phrases",
+      "result": "7/7 narrow French, Nigerian Pidgin and mixed phrase cases matched expected decisions, arithmetic and original source citations; not general language accuracy. See docs/multilingual-evaluation.md."
+    },
+    {
+      "command": "scripts/check.sh resumed multilingual/session changes",
+      "status": "PASS",
+      "mode": "local TypeScript, ESLint, Vitest, Playwright/Chromium, Next production build",
+      "result": "38 Vitest tests (35 domain/multilingual + 3 signed-session), all 16 Playwright tests passed; typecheck, lint, production build passed. Desktop and 390px mobile screenshots: evidence/evolution-desktop.png and evidence/evolution-mobile.png."
+    },
+    {
+      "command": "Gemini Transcribe synthetic English/French/Nigerian Pidgin evaluation",
+      "status": "PASS_LIMITED_SYNTHETIC_ONLY",
+      "mode": "gemini-transcribe-1; fixed eSpeak fixture WAVs; no automatic retries",
+      "result": "Three HTTP 200 outputs; raw WER 33.3%, 48.6%, 31.0%. Buyer attribution omitted in French. No end-to-end discrepancy or false-positive score. 3 successful requests, one prior no-HTTP client attempt conservatively counted. $0 Free Tier; token usage not retained."
     }
   ],
   "blockers": [
-    "Live Gemini and Monid routes intentionally remain disabled in the preview. Enable only after owner review; cumulative usage remains 13/20 requests and $0.004/$0.05 Monid.",
-    "Reliable automated transcription failed the synthetic quality gate; local audio upload/recording/playback with manual editable transcript remains available. Public production POST status could not be observed because the environment refused outbound POST connections; Production has no provider secrets/flags and both route handlers explicitly return 503 unless enabled."
+    "After production deployment, verify the two fixed-synthetic live OpenUI compositions, validated actions, and same-user cache replay from installed Chromium. Browser runtime access has previously been unreliable; if no supported path works, leave records as pending and do not claim live production verification.",
+    "Redis-backed provider reservation changes are implemented and prior Redis functionality was verified, but the new production-specific reservation path still needs an actual production request/replay check. Any Redis failure is fail-closed before Gemini."
   ],
   "last_safe_revision": "22e92ad79f4f3d40c3b8ceb9b1ccbf0341ae5373",
-  "next_action": "Owner review of public production demo and prepared judging materials. Do not submit the hackathon entry or publish social posts without authorization.",
+  "next_action": "Commit and push branch work, deploy the synthetic-only live OpenUI Demo to the existing Vercel production project, verify with installed Chromium, and record live generation, guard/cache replay and screenshot evidence. Private-evidence generation, Monid spending and automated transcription remain disabled.",
   "resource_usage": {
-    "gemini_inference_requests": 13,
+    "gemini_inference_requests": 17,
     "gemini_limit": 20,
     "gemini_known_token_usage": {
       "prompt_tokens": 13811,
@@ -291,15 +323,30 @@
       "total_tokens": 14518,
       "requests_with_token_logs": 9
     },
-    "gemini_requests_without_retained_token_logs": 4,
+    "gemini_requests_without_retained_token_logs": 7,
     "monid_spent_usd": 0.004,
     "monid_limit_usd": 0.05,
-    "post_checkpoint_live_provider_requests": 0,
+    "post_checkpoint_live_provider_requests": 4,
     "redis_only_validation": true,
     "audio_model_inferences": 3,
-    "audio_uploads": 0,
+    "audio_uploads": 3,
     "post_checkpoint_monid_spend_usd": 0,
     "production_api_post_attempts": 1,
-    "production_api_post_http_responses": 0
+    "production_api_post_http_responses": 0,
+    "gemini_failed_or_no_response_attempts": 1,
+    "gemini_remaining_development_attempt_budget": 3,
+    "post_checkpoint_gemini_tokens_known": 0,
+    "gemini_audio_transcription_http_200_requests": 3,
+    "gemini_audio_uploads_synthetic": 3,
+    "gemini_failed_no_http_response_attempts": 1,
+    "post_checkpoint_gemini_http_200_requests": 3,
+    "production_gemini_attempts": 0,
+    "prior_development_gemini_attempts": 13,
+    "gemini_audio_model_successful_requests": 3,
+    "local_whisper_inferences": 3,
+    "development_gemini_remaining": 3,
+    "post_checkpoint_gemini_audio_transcription_requests": 3,
+    "post_checkpoint_gemini_audio_uploads_synthetic": 3,
+    "post_checkpoint_gemini_no_http_attempts": 1
   }
 }
