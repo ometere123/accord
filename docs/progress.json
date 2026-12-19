@@ -345,6 +345,12 @@
       "status": "PASS_BOUNDED",
       "mode": "public deployment; provider API routes blocked",
       "result": "Deployment dpl_2R7G1mFY1DS9GuZR5X2mfJFnmyj8 READY at c0347ad. / and /demo HTTP 200; no horizontal overflow; recorded OpenUI discount action selected evidence at both widths. Screenshots evidence/production-clarity-*.png. Full production workflow and live generation not repeated."
+    },
+    {
+      "command": "Production fictional review workflow desktop and mobile",
+      "status": "PASS_BOUNDED",
+      "mode": "Chromium, all provider API routes blocked",
+      "result": "At 1440 and 390px verified original invoice, evidence inspection, selection, correction draft, unresolved supplier change and corrected invoice; no live provider calls. Expanded production error-state checks remain open."
     }
   ],
   "blockers": [
@@ -353,7 +359,7 @@
     "Automated speech transcription is not shipped. The three synthetic Gemini audio outputs had raw WER 33.3%, 48.6%, and 31.0%, and French omitted buyer attribution; Google Free Tier terms prohibit confidential or personal data."
   ],
   "last_safe_revision": "26dae56 (production source remains 62d1b29)",
-  "next_action": "Obtain official organizer URL and verify deadline, eligibility, submission fields and status; complete production workflow verification and request authorization before submitting.",
+  "next_action": "Obtain official organizer URL and verify deadline, eligibility, submission fields and status; complete remaining production error-state checks and request authorization before submitting.",
   "resource_usage": {
     "gemini_inference_requests": 17,
     "gemini_limit": 20,

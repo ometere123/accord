@@ -8,7 +8,7 @@ Vercel project: `accord-preview` (`prj_hGDXkGO1GvZsQjp1TkMfveHPv1wK`). Productio
 
 ## Current clarity release
 
-Deployment `dpl_2R7G1mFY1DS9GuZR5X2mfJFnmyj8` is READY from commit `c0347ad`. Public `/` and `/demo` returned 200 in Chromium at desktop and 390px widths; no horizontal overflow was observed, and the recorded OpenUI discount action selected evidence at both sizes. Provider API calls were blocked for this smoke test. See `evidence/production-clarity-*.png`. This smoke check did not repeat the complete production workflow or live generation.
+Deployment `dpl_2R7G1mFY1DS9GuZR5X2mfJFnmyj8` is READY from commit `c0347ad`. Public `/` and `/demo` returned 200 in Chromium at desktop and 390px widths; no horizontal overflow was observed, and the recorded OpenUI discount action selected evidence at both sizes. Provider API calls were blocked for this smoke test. See `evidence/production-clarity-*.png`. A separate production fictional workflow check passed at both widths, covering evidence, selection, draft, unresolved change and corrected invoice with provider APIs blocked. Live generation and expanded production error states were not repeated.
 
 ## Earlier deployed release and verification
 
